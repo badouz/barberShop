@@ -12,12 +12,29 @@ class BarberShopsImagesController extends Controller
     /**
      * Display a listing of all barbershop images.
      */
-    public function index()
-    {
-        $images = BarberShopsImage::with('barberShop')->latest()->get();
+    public function index(Request $request)
+{
+    $user = auth()->user();
 
-        return view('barbershop_images.index', compact('images'));
-    }
+    $images = BarberShopsImage::with('barberShop')
+        // غير الأدمين: صور محلاته فقط
+        ->when(!$user->isAdmin(), function ($q) use ($user) {
+            $q->whereHas('barberShop', fn ($b) => $b->where('user_id', $user->id));
+        })
+        // فلتر المحل القادم من الرابط
+        ->when($request->filled('barbershop_id'), function ($q) use ($request) {
+            $q->where('barbershop_id', $request->barbershop_id);
+        })
+        ->latest()
+        ->paginate(12)
+        ->withQueryString();
+
+    $barbershop = $request->filled('barbershop_id')
+        ? BarberShop::find($request->barbershop_id)
+        : null;
+
+    return view('barbershop_images.index', compact('images', 'barbershop'));
+}
 
     /**
      * Show the form to create a new barbershop image.
@@ -48,7 +65,7 @@ class BarberShopsImagesController extends Controller
             'barbershop_id' => $validated['barbershop_id'],
         ]);
 
-        return redirect()->route('shop-images.index')
+        return redirect()->route('shop-images.index', ['barbershop_id' => $validated['barbershop_id']])
                          ->with('success', 'Image uploaded successfully!');
     }
 
@@ -92,7 +109,7 @@ class BarberShopsImagesController extends Controller
         $barberShopsImage->is_primary = $request->boolean('is_primary');
         $barberShopsImage->save();
 
-        return redirect()->route('shop-images.index')
+        return redirect()->route('shop-images.index', ['barbershop_id' => $barberShopsImage->barbershop_id])
                          ->with('success', 'Image updated successfully!');
     }
 

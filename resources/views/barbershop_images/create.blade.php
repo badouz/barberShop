@@ -25,7 +25,8 @@
                     <select name="barbershop_id" id="barbershop_id" class="form-control @error('barbershop_id') is-invalid @enderror" required>
                         <option value="">-- Select a barbershop --</option>
                         @foreach($barbershops as $shop)
-                            <option value="{{ $shop->id }}" {{ old('barbershop_id') == $shop->id ? 'selected' : '' }}>
+                            <option value="{{ $shop->id }}"
+                                @selected(old('barbershop_id', request('barbershop_id')) == $shop->id)>
                                 {{ $shop->name }}
                             </option>
                         @endforeach

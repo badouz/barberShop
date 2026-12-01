@@ -26,6 +26,7 @@
                     <th>modifier</th>
                     <th>supprimer</th>
                     <th>Services</th>
+                    <th>Images</th>
                 </tr>
             </thead>
             <tbody>
@@ -57,6 +58,11 @@
                     <td>
                         <a href="{{ route('bareberservice', ['id' => $barbershop->id]) }}" class="text-decoration-none text-primary">
                             Services
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{{ route('shop-images.index', ['barbershop_id' => $barbershop->id]) }}" class="text-decoration-none text-primary">
+                            Images
                         </a>
                     </td>
                 </tr>

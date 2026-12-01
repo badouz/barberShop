@@ -7,7 +7,7 @@
         <div class="card-body">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h4 class="card-title">Barbershop Images</h4>
-                <a href="{{ route('shop-images.create') }}" class="btn btn-gradient-primary btn-sm">
+                <a href="{{ route('shop-images.create', ['barbershop_id' => $barbershop?->id]) }}" class="btn btn-gradient-primary btn-sm">
                     <i class="mdi mdi-plus"></i> Add Image
                 </a>
             </div>

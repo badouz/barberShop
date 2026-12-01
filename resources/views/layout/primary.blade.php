@@ -228,12 +228,6 @@
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link {{ request()->routeIs('shop-images.*') ? 'active' : '' }}" href="{{ route('shop-images.index') }}">
-                <span class="menu-title">Shop Images</span>
-                <i class="mdi mdi-image-multiple menu-icon"></i>
-              </a>
-            </li>
-            <li class="nav-item">
               <a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}">
                 <span class="menu-title">Users</span>
                 <i class="mdi mdi-account-group menu-icon"></i>
