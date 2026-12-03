@@ -165,131 +165,6 @@
             font-weight: 500;
         }
 
-        .hero-controls {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        /* Search Bar */
-        .search-form {
-            position: relative;
-            display: flex;
-            align-items: center;
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-pill);
-            padding: 6px 8px 6px 18px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .search-form:focus-within {
-            border-color: var(--primary-blue);
-            box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.15);
-        }
-
-        .search-icon {
-            color: var(--text-slate);
-            display: flex;
-            align-items: center;
-            margin-right: 12px;
-            flex-shrink: 0;
-        }
-
-        .search-input {
-            width: 100%;
-            border: none;
-            outline: none;
-            background: transparent;
-            font-size: 14.5px;
-            font-weight: 500;
-            color: var(--text-navy);
-        }
-
-        .search-input::placeholder {
-            color: #94a3b8;
-            font-weight: 400;
-        }
-
-        .filter-btn {
-            background: transparent;
-            border: none;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary-blue);
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: background 0.2s ease;
-        }
-
-        .filter-btn:hover {
-            background-color: var(--primary-blue-light);
-        }
-
-        /* Categories Row */
-        .categories-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .categories-list {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
-        }
-
-        .category-pill {
-            min-width: 0;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 12px 16px;
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-sm);
-            color: var(--text-navy);
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-        }
-
-        .category-pill svg {
-            color: var(--text-slate);
-            transition: color 0.2s ease;
-        }
-
-        .category-pill:hover {
-            border-color: #cbd5e1;
-            background-color: #ffffff;
-            transform: translateY(-1px);
-        }
-
-        .category-pill.active {
-            background-color: var(--primary-blue-light);
-            border-color: var(--primary-blue-border);
-            color: var(--primary-blue);
-            font-weight: 700;
-        }
-
-        .category-pill.active svg {
-            color: var(--primary-blue);
-        }
-
-        @media (min-width: 768px) {
-            .categories-list {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-            }
-        }
-
         /* ==========================================================================
            RECOMMENDED SHOPS SECTION
            ========================================================================== */
@@ -626,56 +501,6 @@
             color: #ffffff;
         }
 
-        /* Empty State */
-        .empty-shops-state {
-            display: none;
-            text-align: center;
-            padding: 40px 20px;
-            background-color: var(--bg-card);
-            border-radius: var(--radius-card);
-            border: 1px dashed var(--border-subtle);
-        }
-
-        .empty-shops-state.visible {
-            display: block;
-        }
-
-        .empty-icon {
-            width: 50px;
-            height: 50px;
-            margin: 0 auto 14px;
-            color: var(--text-muted);
-        }
-
-        .empty-title {
-            font-size: 17px;
-            font-weight: 700;
-            margin-bottom: 6px;
-            color: var(--text-navy);
-        }
-
-        .empty-text {
-            font-size: 14px;
-            color: var(--text-slate);
-            margin-bottom: 16px;
-        }
-
-        .btn-reset-filter {
-            background-color: var(--primary-blue);
-            color: #ffffff;
-            border: none;
-            padding: 9px 18px;
-            border-radius: var(--radius-pill);
-            font-size: 13.5px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .btn-reset-filter:hover {
-            background-color: var(--primary-blue-hover);
-        }
-
 
 
         /* ==========================================================================
@@ -720,10 +545,10 @@
 
 
 
-            /* Two-column Hero Area */
+            /* Hero Area */
             .hero-layout {
                 display: grid;
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: 1fr;
                 gap: 48px;
                 align-items: center;
                 margin-bottom: 40px;
@@ -807,7 +632,7 @@
     <main class="main-content">
         <div class="container">
 
-            <!-- Hero & Controls Section (Two columns on laptop) -->
+            <!-- Hero Section -->
             <section class="hero-layout" aria-labelledby="page-title">
                 
                 <!-- Left Column: Location & Welcome Heading -->
@@ -823,85 +648,6 @@
                     <p class="hero-subtitle">{{ __('Find the best barber near you.') }}</p>
                 </div>
 
-                <!-- Right Column: Search bar & Category filters -->
-                <div class="hero-controls">
-                    <!-- Search input -->
-                    <form class="search-form" id="search-form" role="search" onsubmit="event.preventDefault();">
-                        <span class="search-icon" aria-hidden="true">
-                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                            </svg>
-                        </span>
-                        <input type="search" 
-                               id="search-input"
-                               class="search-input" 
-                               placeholder="{{ __('Search shops, barbers, services') }}"
-                               aria-label="{{ __('Search shops, barbers, services') }}"
-                               autocomplete="off" />
-                        <button class="filter-btn" type="button" aria-label="Open filter options" id="filter-btn">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <line x1="4" y1="7" x2="20" y2="7"></line>
-                                <line x1="4" y1="17" x2="20" y2="17"></line>
-                                <circle cx="8" cy="7" r="2" fill="currentColor"></circle>
-                                <circle cx="16" cy="17" r="2" fill="currentColor"></circle>
-                            </svg>
-                        </button>
-                    </form>
-
-                    <!-- Categories Selector -->
-                    <div class="categories-wrapper">
-                        <div class="categories-list" role="tablist" aria-label="{{ __('Filter shops by service') }}">
-                            <button type="button" class="category-pill active" data-category="all" role="tab" aria-selected="true">
-                                <span>{{ __('All shops') }}</span>
-                            </button>
-                            <button type="button" 
-                                    class="category-pill"
-                                    data-category="haircut" 
-                                    role="tab" 
-                                    aria-selected="false">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="6" cy="6" r="3"></circle>
-                                    <circle cx="6" cy="18" r="3"></circle>
-                                    <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
-                                    <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
-                                    <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
-                                </svg>
-                                <span>{{ __('Haircut') }}</span>
-                            </button>
-
-                            <!-- Beard -->
-                            <button type="button" 
-                                    class="category-pill" 
-                                    data-category="beard" 
-                                    role="tab" 
-                                    aria-selected="false">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M4 8c1 3 3 7 8 7s7-4 8-7"></path>
-                                    <path d="M7 13c1 4 3 7 5 7s4-3 5-7"></path>
-                                </svg>
-                                <span>{{ __('Beard') }}</span>
-                            </button>
-
-                            <!-- Styling -->
-                            <button type="button" 
-                                    class="category-pill" 
-                                    data-category="styling" 
-                                    role="tab" 
-                                    aria-selected="false">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <line x1="4" y1="9" x2="20" y2="9"></line>
-                                    <line x1="4" y1="15" x2="20" y2="15"></line>
-                                    <line x1="10" y1="3" x2="8" y2="21"></line>
-                                    <line x1="16" y1="3" x2="14" y2="21"></line>
-                                </svg>
-                                <span>{{ __('Styling') }}</span>
-                            </button>
-                        </div>
-
-                    </div>
-                </div>
-
             </section>
 
             <!-- Recommended Shops Section -->
@@ -909,18 +655,6 @@
                 <div class="section-header">
                     <h2 id="recommended-title" class="section-title">{{ __('Recommended shops') }}</h2>
                     <a href="{{ route('reservation.services') }}" class="section-link">{{ __('See all') }}</a>
-                </div>
-
-                <!-- Empty state when no shops match -->
-                <div id="empty-state" class="empty-shops-state" role="status">
-                    <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        <line x1="8" y1="11" x2="14" y2="11"></line>
-                    </svg>
-                    <h3 class="empty-title">{{ __('No barbershops found') }}</h3>
-                    <p class="empty-text">{{ __('We couldn\'t find any salon matching your search criteria. Try a different keyword or category.') }}</p>
-                    <button type="button" class="btn-reset-filter" id="btn-reset">{{ __('Reset filters') }}</button>
                 </div>
 
                 <!-- Responsive Grid: 1 col on mobile, 60%/40% on laptop -->
@@ -953,96 +687,5 @@
          FIXED BOTTOM NAVIGATION (Mobile only, hidden on laptop >= 1024px)
          ========================================================================== -->
     @{{-- bottom-nav rendered by chair-nav partial above --}}
-
-    <!-- ==========================================================================
-         CLIENT JAVASCRIPT: Search & Category Filter
-         ========================================================================== -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const searchInput = document.getElementById('search-input');
-            const categoryPills = document.querySelectorAll('.category-pill');
-            const shopItems = document.querySelectorAll('.shop-item');
-            const emptyState = document.getElementById('empty-state');
-            const shopsGrid = document.getElementById('shops-grid');
-            const btnReset = document.getElementById('btn-reset');
-
-            let currentCategory = 'all';
-            let searchQuery = '';
-
-            function applyFilters() {
-                let visibleCount = 0;
-                const query = searchQuery.trim().toLowerCase();
-
-                shopItems.forEach(card => {
-                    const name = card.getAttribute('data-name') || '';
-                    const location = card.getAttribute('data-location') || '';
-                    const categories = (card.getAttribute('data-category') || '').split(' ');
-
-                    const matchesCategory = currentCategory === 'all' || categories.includes(currentCategory);
-                    const matchesSearch = query === '' || name.includes(query) || location.includes(query);
-
-                    if (matchesCategory && matchesSearch) {
-                        card.style.display = '';
-                        visibleCount++;
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-
-                if (visibleCount === 0) {
-                    emptyState.classList.add('visible');
-                    shopsGrid.style.display = 'none';
-                } else {
-                    emptyState.classList.remove('visible');
-                    shopsGrid.style.display = '';
-                }
-            }
-
-            // Category Selection
-            categoryPills.forEach(pill => {
-                pill.addEventListener('click', function () {
-                    const category = this.getAttribute('data-category');
-
-                    categoryPills.forEach(p => {
-                        p.classList.remove('active');
-                        p.setAttribute('aria-selected', 'false');
-                    });
-
-                    this.classList.add('active');
-                    this.setAttribute('aria-selected', 'true');
-
-                    currentCategory = category;
-
-                    applyFilters();
-                });
-            });
-
-            // Live Search
-            if (searchInput) {
-                searchInput.addEventListener('input', function (e) {
-                    searchQuery = e.target.value;
-                    applyFilters();
-                });
-            }
-
-            // Reset button
-            if (btnReset) {
-                btnReset.addEventListener('click', function () {
-                    if (searchInput) searchInput.value = '';
-                    searchQuery = '';
-                    
-                    // Reset to show all shops by default
-                    categoryPills.forEach(p => {
-                        const isAll = p.getAttribute('data-category') === 'all';
-                        p.classList.toggle('active', isAll);
-                        p.setAttribute('aria-selected', isAll ? 'true' : 'false');
-                    });
-                    currentCategory = 'all';
-
-                    applyFilters();
-                });
-            }
-        });
-    </script>
 </body>
 </html>

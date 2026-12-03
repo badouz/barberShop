@@ -1,10 +1,6 @@
 @props(['shop'])
 
 <article @class(['compact-card shop-item', 'is-disabled' => !($shop['is_active'] ?? true)])
-         data-shop-id="{{ $shop['id'] }}" 
-         data-name="{{ strtolower($shop['name']) }}" 
-         data-location="{{ strtolower($shop['location']) }}" 
-         data-category="{{ implode(' ', $shop['categories']) }}"
          aria-labelledby="compact-title-{{ $shop['id'] }}"
          aria-disabled="{{ ($shop['is_active'] ?? true) ? 'false' : 'true' }}">
     @if($shop['is_active'] ?? true)

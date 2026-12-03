@@ -75,24 +75,6 @@ class ReservationController extends Controller
         $shopsList = $shops->map(function (BarberShop $shop, int $index) {
             $minPrice = $shop->services->min('price');
 
-            // Collect unique category tags based on actual service names
-            $serviceCategories = [];
-            foreach ($shop->services as $svc) {
-                $nameLower = strtolower($svc->name);
-                if (str_contains($nameLower, 'cut') || str_contains($nameLower, 'hair') || str_contains($nameLower, 'fade')) {
-                    $serviceCategories[] = 'haircut';
-                }
-                if (str_contains($nameLower, 'beard') || str_contains($nameLower, 'barbe')) {
-                    $serviceCategories[] = 'beard';
-                }
-                if (str_contains($nameLower, 'style') || str_contains($nameLower, 'color') || str_contains($nameLower, 'brush')) {
-                    $serviceCategories[] = 'styling';
-                }
-            }
-            if (empty($serviceCategories)) {
-                $serviceCategories = ['haircut'];
-            }
-
             return [
                 'id'          => $shop->id,
                 'name'        => $shop->name,
@@ -104,7 +86,6 @@ class ReservationController extends Controller
                 'image'       => $this->shopImage($shop),
                 'services_cnt'=> $shop->services->count(),
                 'barbers_cnt' => $shop->barberMen->count(),
-                'categories'  => array_values(array_unique($serviceCategories)),
                 'is_featured' => $index === 0,
                 'is_active'   => $shop->is_active,
             ];
