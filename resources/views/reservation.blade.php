@@ -404,6 +404,14 @@
             background: var(--primary-blue-hover);
             transform: translateY(-1px);
         }
+        .btn-confirm:disabled,
+        .btn-confirm:disabled:hover {
+            background: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
 
         /* Mobile Bottom Sticky Confirm Bar */
         .mobile-confirm-bar {
@@ -592,7 +600,8 @@
                                    pattern="[+]?[0-9]{8,15}"
                                    maxlength="16"
                                    autocomplete="tel"
-                                   value="{{ old('whatsapp') }}"
+                                   data-follows-phone="{{ old('whatsapp') ? 'false' : 'true' }}"
+                                   value="{{ old('whatsapp', old('phone', Auth::user()->phone ?? '')) }}"
                                    required>
                             <p class="date-hint">{{ __('This WhatsApp number will be used to send you the salon location and a reminder 2 hours before your appointment.') }}</p>
                         </div>
@@ -667,10 +676,13 @@
             const name = el.getAttribute('data-name');
             document.getElementById('input_barberman_id').value = id;
             document.getElementById('disp_barber').textContent = name;
+            updateSubmitAvailability();
         }
 
         const minimumBookingDateTime = @json($minimumBookingDateTime);
         const hasBarbers = @json($barbers->isNotEmpty());
+        const hasServices = @json($selectedServices->isNotEmpty());
+        const bookingForm = document.getElementById('bookingForm');
 
         function selectTime(btn) {
             if (btn.disabled) return;
@@ -679,6 +691,7 @@
             const val = btn.getAttribute('data-time');
             document.getElementById('input_time').value = val;
             document.getElementById('disp_time').textContent = val;
+            updateSubmitAvailability();
         }
 
         function updateDateDisplay(val) {
@@ -709,8 +722,19 @@
             if (selected) selected.classList.add('selected');
             timeInput.value = selected ? selected.dataset.time : '';
             document.getElementById('disp_time').textContent = selected ? selected.dataset.time : '—';
+            updateSubmitAvailability();
+        }
+
+        function updateSubmitAvailability() {
+            if (!bookingForm) return;
+
+            const hasBarber = hasBarbers && Boolean(document.getElementById('input_barberman_id').value);
+            const hasAvailableTime = Boolean(document.getElementById('input_time').value)
+                && Boolean(document.querySelector('.slot-btn.selected:not(:disabled)'));
+            const isComplete = hasBarber && hasServices && hasAvailableTime && bookingForm.checkValidity();
+
             document.querySelectorAll('.btn-confirm').forEach(button => {
-                button.disabled = !hasBarbers || !selected;
+                button.disabled = !isComplete;
             });
         }
 
@@ -721,6 +745,31 @@
                 updateDateDisplay(dateInput.value);
             }
             if (dateInput) dateInput.addEventListener('change', updateTimeAvailability);
+
+            const phoneInput = document.getElementById('client_phone');
+            const whatsappInput = document.getElementById('client_whatsapp');
+            if (phoneInput && whatsappInput) {
+                let whatsappFollowsPhone = whatsappInput.dataset.followsPhone === 'true';
+
+                phoneInput.addEventListener('input', () => {
+                    if (whatsappFollowsPhone) whatsappInput.value = phoneInput.value;
+                    updateSubmitAvailability();
+                });
+
+                whatsappInput.addEventListener('input', () => {
+                    whatsappFollowsPhone = false;
+                    updateSubmitAvailability();
+                });
+            }
+
+            bookingForm.addEventListener('input', updateSubmitAvailability);
+            bookingForm.addEventListener('change', updateSubmitAvailability);
+            bookingForm.addEventListener('submit', event => {
+                updateSubmitAvailability();
+                if ([...document.querySelectorAll('.btn-confirm')].some(button => button.disabled)) {
+                    event.preventDefault();
+                }
+            });
             updateTimeAvailability();
         });
     </script>
