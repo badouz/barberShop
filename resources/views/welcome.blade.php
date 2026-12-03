@@ -193,6 +193,12 @@
             text-decoration: underline;
         }
 
+        @media (max-width: 1023px) {
+            .section-link {
+                display: none;
+            }
+        }
+
         /* Shops Layout Container */
         .shops-grid-wrapper {
             display: flex;
