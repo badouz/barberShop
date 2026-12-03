@@ -17,11 +17,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-
+/*
         $this->call([
             BarBerShopSeeder::class,
         ]);
-
+*/
 
 
         // User::factory(10)->create();
