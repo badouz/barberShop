@@ -11,7 +11,7 @@
              alt="{{ $shop['name'] }} interior" 
              class="featured-image" 
              loading="eager" />
-        <span class="featured-badge" aria-label="Featured shop">Featured</span>
+        <span class="featured-badge" aria-label="{{ __('Featured shop') }}">{{ __('Featured') }}</span>
     </a>
 
     <div class="featured-content">
