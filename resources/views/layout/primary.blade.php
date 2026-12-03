@@ -26,10 +26,36 @@
       .bg-gradient-primary, .bg-gradient-info, .btn-gradient-primary, .badge-gradient-primary, .page-title-icon.bg-gradient-primary { background: linear-gradient(120deg, #2b83f6, #1454b8) !important; border-color: var(--barber-blue) !important; }
       .badge-gradient-info { background: #eaf2ff !important; color: #1454b8 !important; }
       .btn-gradient-primary:hover { background: var(--barber-blue-dark) !important; }
-      .sidebar .nav .nav-item .nav-link.active, .sidebar .nav .nav-item:hover > .nav-link { background: #eaf2ff !important; color: var(--barber-blue) !important; }
-      .sidebar .nav .nav-item .nav-link.active .menu-title, .sidebar .nav .nav-item .nav-link.active .menu-icon { color: var(--barber-blue) !important; }
-      .navbar-brand-wrapper .brand-logo img { width: 130px; height: 62px; object-fit: contain; }
-      .navbar-brand-wrapper .brand-logo-mini img { width: 52px; height: 52px; object-fit: contain; }
+      .sidebar { background:#fbfcfe !important; border-right:1px solid #e9eef5; padding-top:1.15rem !important; }
+      .sidebar .nav .nav-item { padding:0 1rem !important; margin-bottom:.2rem; }
+      .sidebar .nav .nav-item .nav-link { min-height:48px; padding:.75rem .9rem !important; border-radius:10px; color:#4a5870; transition:background .18s ease,color .18s ease,transform .18s ease; }
+      .sidebar .nav .nav-item .nav-link.active { background:#eaf2ff !important; color:var(--barber-blue) !important; box-shadow:inset 3px 0 0 var(--barber-blue); }
+      .sidebar .nav .nav-item .nav-link.active .menu-title, .sidebar .nav .nav-item .nav-link.active .menu-icon { color:var(--barber-blue) !important; }
+      .sidebar .nav .nav-item:not(.nav-profile):hover > .nav-link { background:#f0f5fc !important; color:#1454b8 !important; transform:translateX(2px); }
+      .sidebar .nav .nav-item .nav-link i.menu-icon { order:0; margin:0 .75rem 0 0 !important; width:1.3rem; font-size:1.2rem; color:#8493a8; }
+      .sidebar .nav .nav-item .nav-link .menu-title { order:1; flex:1; font-size:.92rem; font-weight:500; }
+      .sidebar .nav .nav-item.nav-profile { padding:0 .85rem 1.1rem !important; margin:0 .15rem 1rem; border-bottom:1px solid #e8edf4; }
+      .sidebar .nav .nav-item.nav-profile .nav-link { padding:.45rem .25rem !important; border-radius:10px; gap:.8rem; }
+      .sidebar .nav .nav-item.nav-profile .nav-link:hover { background:transparent; }
+      .sidebar-user-avatar { width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#2b83f6,#1454b8);color:#fff;font-size:1rem;font-weight:700;box-shadow:0 5px 12px rgba(23,105,224,.2); }
+      .sidebar-user-name { color:#172b4d;font-size:.9rem;line-height:1.25; }
+      .sidebar-user-role { display:inline-flex;align-items:center;gap:.25rem;color:#718096;font-size:.75rem;margin-top:.2rem; }
+      .sidebar-user-role i { color:#18b9a5;font-size:.85rem; }
+      .sidebar-section-label { padding:.5rem .9rem .35rem;color:#9aa7b8;font-size:.68rem;letter-spacing:.09em;font-weight:700;text-transform:uppercase; }
+      .navbar.default-layout-navbar { box-shadow:0 2px 14px rgba(24,42,72,.06); border-bottom:1px solid #edf1f6; }
+      .navbar .navbar-brand-wrapper { border-right:1px solid #edf1f6; }
+      .navbar .navbar-brand-wrapper .navbar-brand { display:flex;align-items:center;gap:.65rem;width:100%; }
+      .navbar .navbar-brand-wrapper .navbar-brand.brand-logo-mini { display:none;justify-content:center;padding:0 !important; }
+      .brand-mark { width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:#eaf2ff;color:#1769e0;font-size:1.15rem; }
+      .brand-copy { display:flex;flex-direction:column;color:#172b4d;font-weight:750;font-size:1rem;line-height:1.05; }
+      .brand-copy small { margin-top:.25rem;color:#8a98ab;font-size:.58rem;letter-spacing:.12em;font-weight:700; }
+      .navbar-brand-wrapper .brand-logo-mini .brand-copy { display:none; }
+      .navbar-menu-wrapper { background:#fff !important;color:#53657e !important; }
+      .navbar .navbar-toggler { color:#546780 !important; }
+      .navbar .navbar-menu-wrapper .navbar-nav .nav-item .nav-link { color:#546780; }
+      .topbar-avatar { width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#eaf2ff;color:#1769e0;font-size:.85rem;font-weight:700; }
+      .navbar .navbar-menu-wrapper .navbar-nav .nav-item.nav-profile .nav-link { gap:.55rem; }
+      .navbar .navbar-menu-wrapper .navbar-nav .nav-item.nav-profile .nav-link.dropdown-toggle:after { color:#8a98ab; }
       .text-primary { color: var(--barber-blue) !important; }
       a[style*="#9a55ff"] { color: var(--barber-blue) !important; }
       @media (max-width: 767.98px) {
@@ -38,6 +64,13 @@
         .navbar-menu-wrapper { padding-inline: .5rem !important; }
         .navbar-nav-right { gap: .2rem; }
         .language-switcher button span { display: none; }
+      }
+      @media (max-width: 991.98px) {
+        .navbar .navbar-brand-wrapper .navbar-brand.brand-logo { display:none; }
+        .navbar .navbar-brand-wrapper .navbar-brand.brand-logo-mini { display:flex;width:100%; }
+        .sidebar { padding-top:.85rem !important; box-shadow:-8px 8px 25px rgba(25,45,80,.12); }
+        .sidebar .nav .nav-item { padding-inline:.75rem !important; }
+        .sidebar .nav .nav-item.nav-profile { margin-inline:.1rem; }
       }
     </style>
       @include('partials.analytics')
@@ -48,149 +81,34 @@
       <!-- partial:partials/_navbar.html -->
       <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
         <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
-          <a class="navbar-brand brand-logo" href="{{ route('dashboard') }}"><img src="{{ asset('assets/images/logoC.png') }}" alt="7assen Barber Shop" /></a>
-          <a class="navbar-brand brand-logo-mini" href="{{ route('dashboard') }}"><img src="{{ asset('assets/images/logoC.png') }}" alt="7assen" /></a>
+          <a class="navbar-brand brand-logo" href="{{ route('dashboard') }}" aria-label="7assen, tableau de bord"><span class="brand-mark"><i class="mdi mdi-content-cut"></i></span><span class="brand-copy">7assen<small>ESPACE PRO</small></span></a>
+          <a class="navbar-brand brand-logo-mini" href="{{ route('dashboard') }}" aria-label="7assen, tableau de bord"><span class="brand-mark"><i class="mdi mdi-content-cut"></i></span></a>
         </div>
         <div class="navbar-menu-wrapper d-flex align-items-stretch">
           <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
             <span class="mdi mdi-menu"></span>
           </button>
-          <div class="search-field d-none d-md-block">
-            <form class="d-flex align-items-center h-100" action="#">
-              <div class="input-group">
-                <div class="input-group-prepend bg-transparent">
-                  <i class="input-group-text border-0 mdi mdi-magnify"></i>
-                </div>
-                <input type="text" class="form-control bg-transparent border-0" placeholder="Search projects">
-              </div>
-            </form>
-          </div>
           <ul class="navbar-nav navbar-nav-right">
             <li class="nav-item d-flex align-items-center px-2">
               @include('partials.language-switch')
             </li>
             <li class="nav-item nav-profile dropdown">
               <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
-                <div class="nav-profile-img">
-                  <img src="/assets/images/faces/face1.jpg" alt="image">
-                  <span class="availability-status online"></span>
-                </div>
+                <span class="topbar-avatar" aria-hidden="true">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</span>
                 <div class="nav-profile-text">
-                  <p class="mb-1 text-black">{{Auth::user()->name}}</p>
+                  <p class="mb-0 text-black">{{ Auth::user()->name }}</p>
                 </div>
               </a>
               <div class="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
-                <a class="dropdown-item" href="#">
-                  <i class="mdi mdi-cached me-2 text-success"></i> Activity Log </a>
-                <div class="dropdown-divider"></div>
                 <form action="{{route('logout')}}" method="post">
                     @csrf
-                    <button type="submit" class="mdi mdi-logout me-2 text-primary" >Signout</button>
-     
+                    <button type="submit" class="dropdown-item"><i class="mdi mdi-logout me-2 text-primary"></i>Déconnexion</button>
                 </form>
               </div>
             </li>
             <li class="nav-item d-none d-lg-block full-screen-link">
               <a class="nav-link">
                 <i class="mdi mdi-fullscreen" id="fullscreen-button"></i>
-              </a>
-            </li>
-            <li class="nav-item dropdown">
-              <a class="nav-link count-indicator dropdown-toggle" id="messageDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
-                <i class="mdi mdi-email-outline"></i>
-                <span class="count-symbol bg-warning"></span>
-              </a>
-              <div class="dropdown-menu dropdown-menu-end navbar-dropdown preview-list" aria-labelledby="messageDropdown">
-                <h6 class="p-3 mb-0">Messages</h6>
-                <div class="dropdown-divider"></div>
-                <a class="dropdown-item preview-item">
-                  <div class="preview-thumbnail">
-                    <img src="/assets/images/faces/face4.jpg" alt="image" class="profile-pic">
-                  </div>
-                  <div class="preview-item-content d-flex align-items-start flex-column justify-content-center">
-                    <h6 class="preview-subject ellipsis mb-1 font-weight-normal">Mark send you a message</h6>
-                    <p class="text-gray mb-0"> 1 Minutes ago </p>
-                  </div>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a class="dropdown-item preview-item">
-                  <div class="preview-thumbnail">
-                    <img src="/assets/images/faces/face2.jpg" alt="image" class="profile-pic">
-                  </div>
-                  <div class="preview-item-content d-flex align-items-start flex-column justify-content-center">
-                    <h6 class="preview-subject ellipsis mb-1 font-weight-normal">Cregh send you a message</h6>
-                    <p class="text-gray mb-0"> 15 Minutes ago </p>
-                  </div>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a class="dropdown-item preview-item">
-                  <div class="preview-thumbnail">
-                    <img src="/assets/images/faces/face3.jpg" alt="image" class="profile-pic">
-                  </div>
-                  <div class="preview-item-content d-flex align-items-start flex-column justify-content-center">
-                    <h6 class="preview-subject ellipsis mb-1 font-weight-normal">Profile picture updated</h6>
-                    <p class="text-gray mb-0"> 18 Minutes ago </p>
-                  </div>
-                </a>
-                <div class="dropdown-divider"></div>
-                <h6 class="p-3 mb-0 text-center">4 new messages</h6>
-              </div>
-            </li>
-            <li class="nav-item dropdown">
-              <a class="nav-link count-indicator dropdown-toggle" id="notificationDropdown" href="#" data-bs-toggle="dropdown">
-                <i class="mdi mdi-bell-outline"></i>
-                <span class="count-symbol bg-danger"></span>
-              </a>
-              <div class="dropdown-menu dropdown-menu-end navbar-dropdown preview-list" aria-labelledby="notificationDropdown">
-                <h6 class="p-3 mb-0">Notifications</h6>
-                <div class="dropdown-divider"></div>
-                <a class="dropdown-item preview-item">
-                  <div class="preview-thumbnail">
-                    <div class="preview-icon bg-success">
-                      <i class="mdi mdi-calendar"></i>
-                    </div>
-                  </div>
-                  <div class="preview-item-content d-flex align-items-start flex-column justify-content-center">
-                    <h6 class="preview-subject font-weight-normal mb-1">Event today</h6>
-                    <p class="text-gray ellipsis mb-0"> Just a reminder that you have an event today </p>
-                  </div>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a class="dropdown-item preview-item">
-                  <div class="preview-thumbnail">
-                    <div class="preview-icon bg-warning">
-                      <i class="mdi mdi-cog"></i>
-                    </div>
-                  </div>
-                  <div class="preview-item-content d-flex align-items-start flex-column justify-content-center">
-                    <h6 class="preview-subject font-weight-normal mb-1">Settings</h6>
-                    <p class="text-gray ellipsis mb-0"> Update dashboard </p>
-                  </div>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a class="dropdown-item preview-item">
-                  <div class="preview-thumbnail">
-                    <div class="preview-icon bg-info">
-                      <i class="mdi mdi-link-variant"></i>
-                    </div>
-                  </div>
-                  <div class="preview-item-content d-flex align-items-start flex-column justify-content-center">
-                    <h6 class="preview-subject font-weight-normal mb-1">Launch Admin</h6>
-                    <p class="text-gray ellipsis mb-0"> New admin wow! </p>
-                  </div>
-                </a>
-                <div class="dropdown-divider"></div>
-                <h6 class="p-3 mb-0 text-center">See all notifications</h6>
-              </div>
-            </li>
-            <li class="nav-item nav-logout d-none d-lg-block">
-              <a class="nav-link" href="#">
-                <i class="mdi mdi-power"></i>
-              </a>
-            </li>
-            <li class="nav-item nav-settings d-none d-lg-block">
-              <a class="nav-link" href="#">
-                <i class="mdi mdi-format-line-spacing"></i>
               </a>
             </li>
           </ul>
@@ -205,42 +123,38 @@
         <nav class="sidebar sidebar-offcanvas" id="sidebar">
           <ul class="nav">
             <li class="nav-item nav-profile">
-              <a href="#" class="nav-link">
-                <div class="nav-profile-image">
-                  <img src="/assets/images/faces/face1.jpg" alt="profile" />
-                  <span class="login-status online"></span>
-                  <!--change to offline or busy as needed-->
-                </div>
+              <div class="nav-link" aria-label="Compte de {{ Auth::user()->name }}">
+                <span class="sidebar-user-avatar" aria-hidden="true">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</span>
                 <div class="nav-profile-text d-flex flex-column">
-                  <span class="font-weight-bold mb-2">{{Auth::user()->name}}</span>
-                  <span class="text-secondary text-small">{{ Auth::user()->isAdmin() ? 'Super Admin' : 'Barbershop' }}</span>
+                  <span class="sidebar-user-name font-weight-bold">{{ Auth::user()->name }}</span>
+                  <span class="sidebar-user-role"><i class="mdi mdi-check-decagram"></i>{{ Auth::user()->isAdmin() ? 'Administrateur' : 'Gestionnaire de salon' }}</span>
                 </div>
-                <i class="mdi mdi-bookmark-check text-success nav-profile-badge"></i>
-              </a>
+              </div>
             </li>
+            <li class="sidebar-section-label">Espace de gestion</li>
             <li class="nav-item">
               <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
-                <span class="menu-title">Dashboard</span>
                 <i class="mdi mdi-view-dashboard menu-icon"></i>
+                <span class="menu-title">Tableau de bord</span>
               </a>
             </li>
             <li class="nav-item">
               <a class="nav-link {{ request()->routeIs('admin.reservations.*') ? 'active' : '' }}" href="{{ route('admin.reservations.index') }}">
-                <span class="menu-title">Reservations</span>
                 <i class="mdi mdi-calendar-check menu-icon"></i>
+                <span class="menu-title">Réservations</span>
               </a>
             </li>
             <li class="nav-item">
               <a class="nav-link {{ request()->routeIs('barbershop.*') ? 'active' : '' }}" href="{{ route('barbershop.index') }}">
-                <span class="menu-title">Barbershops</span>
                 <i class="mdi mdi-store menu-icon"></i>
+                <span class="menu-title">Salons</span>
               </a>
             </li>
             @if(Auth::user()->isAdmin())
             <li class="nav-item">
               <a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}">
-                <span class="menu-title">Users</span>
                 <i class="mdi mdi-account-group menu-icon"></i>
+                <span class="menu-title">Utilisateurs</span>
               </a>
             </li>
             @endif
@@ -252,13 +166,15 @@
             <div class="page-header">
               <h3 class="page-title">
                 <span class="page-title-icon bg-gradient-primary text-white me-2">
-                  <i class="mdi mdi-home"></i>
-                </span> Dashboard
+                  <i class="mdi mdi-view-dashboard"></i>
+                </span> @yield('title', 'Tableau de bord')
               </h3>
               <nav aria-label="breadcrumb">
                 <ul class="breadcrumb">
                   <li class="breadcrumb-item active" aria-current="page">
-                    <span></span>Overview <i class="mdi mdi-alert-circle-outline icon-sm text-primary align-middle"></i>
+                    <a href="{{ route('dashboard') }}" class="text-decoration-none">Espace pro</a>
+                    <i class="mdi mdi-chevron-right icon-sm text-muted align-middle mx-1"></i>
+                    <span>{{ trim(strip_tags($__env->yieldContent('title'))) ?: 'Tableau de bord' }}</span>
                   </li>
                 </ul>
               </nav>
