@@ -92,50 +92,6 @@
             font-size: 0.98rem;
         }
 
-        /* Shop Selector Pills */
-        .shop-selector-row {
-            margin: 18px 0 24px;
-        }
-        .shop-selector-label {
-            font-size: 0.8rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-        }
-        .shop-pills-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            overflow: visible;
-            padding-bottom: 0;
-        }
-        .shop-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 18px;
-            border-radius: var(--radius-pill);
-            background: #ffffff;
-            border: 1px solid var(--border-subtle);
-            color: var(--text-navy);
-            font-size: 0.92rem;
-            font-weight: 700;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .shop-pill:hover {
-            border-color: var(--primary-blue-border);
-            background: var(--primary-blue-light);
-        }
-        .shop-pill.active {
-            background: var(--primary-blue);
-            border-color: var(--primary-blue);
-            color: #ffffff;
-        }
-
         /* Active Shop Banner */
         .current-shop-banner {
             background: #ffffff;
@@ -365,7 +321,7 @@
                 <span>{{ __('Retour à l\'accueil') }}</span>
             </a>
             <h1 class="page-title">{{ __('Choisissez vos prestations') }}</h1>
-            <p class="page-subtitle">{{ __('Sélectionnez une ou plusieurs prestations dans le salon de votre choix.') }}</p>
+            <p class="page-subtitle">{{ __('Sélectionnez une ou plusieurs prestations dans ce salon.') }}</p>
         </div>
 
         @if(session('warning'))
@@ -377,22 +333,6 @@
         @if($errors->any())
             <div style="background:#fef2f2; color:#991b1b; border:1px solid #fecaca; padding:12px 18px; border-radius:14px; font-size:0.92rem; font-weight:600; margin-bottom:20px;">
                 {{ $errors->first() }}
-            </div>
-        @endif
-
-        <!-- Shop Switcher Pills (If multiple shops available) -->
-        @if($allShops->count() > 1)
-            <div class="shop-selector-row">
-                <div class="shop-selector-label">{{ __('Changer de salon :') }}</div>
-                <div class="shop-pills-list">
-                    @foreach($allShops as $s)
-                        <a href="{{ route('reservation.services', ['shop_id' => $s->id]) }}" 
-                           class="shop-pill {{ ($currentShop && $currentShop->id === $s->id) ? 'active' : '' }}">
-                            <span>{{ $s->name }}</span>
-                            <span style="opacity:0.75; font-size:0.8rem;">(Benguerir)</span>
-                        </a>
-                    @endforeach
-                </div>
             </div>
         @endif
 
@@ -419,9 +359,6 @@
                         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.8" style="margin: 0 auto 12px;"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg>
                         <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:6px;">{{ __('Aucune prestation disponible') }}</h3>
                         <p style="color:var(--text-slate); font-size:0.92rem; margin-bottom:16px;">{{ __('Ce salon n\'a pas encore de services configurés dans l\'administration.') }}</p>
-                        @if($allShops->count() > 1)
-                            <a href="{{ route('reservation.services') }}" class="btn-continue" style="display:inline-flex;">{{ __('Choisir un autre salon') }}</a>
-                        @endif
                     </div>
                 @else
                     <div class="services-grid">

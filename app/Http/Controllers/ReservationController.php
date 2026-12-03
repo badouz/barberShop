@@ -98,37 +98,29 @@ class ReservationController extends Controller
     }
 
     /**
-     * 02 — Select Services: Displays services for a selected shop (or shop chooser).
+     * 02 — Select Services for the chosen shop.
      */
     public function services(Request $request)
     {
-        $allShops = BarberShop::with(['services.serviceImages', 'services.primaryImage', 'barberShopImages'])
-            ->where('is_active', true)
-            ->oldest()
-            ->get();
-
         $shopId = $request->query('shop_id', session('reservation_shop_id'));
+        $shopQuery = BarberShop::with([
+            'services.serviceImages',
+            'services.primaryImage',
+            'barberMen',
+            'barberShopImages',
+        ])->where('is_active', true);
 
-        $currentShop = null;
-        if ($shopId) {
-            $currentShop = BarberShop::with([
-                'services.serviceImages',
-                'services.primaryImage',
-                'barberMen',
-                'barberShopImages',
-            ])->where('is_active', true)->find($shopId);
-        }
+        $currentShop = $shopId ? (clone $shopQuery)->find($shopId) : null;
 
-        // If no shop chosen yet, default to first shop if available
-        if (!$currentShop && $allShops->isNotEmpty()) {
-            $currentShop = $allShops->first();
+        // Open the first active shop when the visitor enters without a selection.
+        if (!$currentShop) {
+            $currentShop = (clone $shopQuery)->oldest()->first();
         }
 
         $selectedServiceIds = session('reservation_service_ids', []);
         $selectedServiceIds = is_array($selectedServiceIds) ? $selectedServiceIds : [];
 
         return view('services', [
-            'allShops'           => $allShops,
             'currentShop'        => $currentShop,
             'selectedServiceIds' => $selectedServiceIds,
             'controller'         => $this,
