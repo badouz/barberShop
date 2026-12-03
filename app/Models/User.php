@@ -16,6 +16,7 @@ class User extends Authenticatable
 
     public const ADMIN="ADMIN";
     public const BARBER_SHOP="BARBERSHOP";
+    public const BARBER_MAN="BARBERMAN";
     /**
      * The attributes that are mass assignable.
      *
@@ -65,6 +66,9 @@ class User extends Authenticatable
     public function barberShopIds(): array
     {
         return $this->barberShops()->pluck('id')->toArray();
+    }
+    public function isBarberMan(){
+        return $this->role === self::BARBER_MAN;
     }
     /**
      * Get the attributes that should be cast.

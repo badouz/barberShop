@@ -13,6 +13,7 @@ class BarberManController extends Controller
     public function index()
     {
         $user = Auth::user();
+        $this->authorizeManagement();
         $query = BarberMan::with('barberShop');
 
         if ($user && $user->isBarberShop()) {
@@ -28,6 +29,7 @@ class BarberManController extends Controller
     public function create()
     {
         $user = Auth::user();
+        $this->authorizeManagement();
         $allBarberShops = ($user && $user->isAdmin())
             ? BarberShop::all()
             : $user->barberShops;
@@ -38,6 +40,7 @@ class BarberManController extends Controller
     public function store(Request $request)
     {
         $user = Auth::user();
+        $this->authorizeManagement();
 
         $validated = $request->validate([
             'name'          => 'required|string|max:255',
@@ -120,11 +123,19 @@ class BarberManController extends Controller
     private function authorizeBarber(BarberMan $barberman): void
     {
         $user = Auth::user();
-        if ($user && $user->isBarberShop()) {
-            $shopIds = $user->barberShopIds();
-            if (!in_array((int)$barberman->barbershop_id, $shopIds)) {
-                abort(403, 'Accès interdit. Ce barbier n’appartient pas à votre salon.');
-            }
+        $this->authorizeManagement();
+
+        if ($user->isBarberShop() && !in_array((int) $barberman->barbershop_id, $user->barberShopIds())) {
+            abort(403, 'Access denied. This barber does not belong to your shop.');
+        }
+    }
+
+    private function authorizeManagement(): void
+    {
+        $user = Auth::user();
+
+        if (!$user || (!$user->isAdmin() && !$user->isBarberShop())) {
+            abort(403);
         }
     }
 }
