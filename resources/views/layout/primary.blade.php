@@ -56,6 +56,27 @@
       .topbar-avatar { width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#eaf2ff;color:#1769e0;font-size:.85rem;font-weight:700; }
       .navbar .navbar-menu-wrapper .navbar-nav .nav-item.nav-profile .nav-link { gap:.55rem; }
       .navbar .navbar-menu-wrapper .navbar-nav .nav-item.nav-profile .nav-link.dropdown-toggle:after { color:#8a98ab; }
+      .topbar-notification-form { margin:0; }
+      .topbar-notification-toggle { position:relative; width:42px;justify-content:center;padding-inline:.35rem !important; }
+      .topbar-notification-toggle > i { font-size:1.35rem !important; }
+      .topbar-notification-count { position:absolute;top:13px;right:2px;min-width:17px;height:17px;padding:0 4px;border:2px solid #fff;border-radius:99px;background:#ef476f;color:#fff;font-size:.62rem;font-weight:700;line-height:13px;text-align:center; }
+      .topbar-notifications-menu { width:min(360px,calc(100vw - 20px));max-height:min(70vh,520px);overflow:auto;padding:0;border:1px solid #e7edf5;border-radius:14px;box-shadow:0 14px 35px rgba(24,42,72,.16); }
+      .topbar-notifications-heading { display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:1rem 1.1rem;border-bottom:1px solid #edf1f6; }
+      .topbar-notifications-heading strong { color:#172b4d;font-size:.95rem; }
+      .topbar-notifications-heading form { margin:0; }
+      .topbar-notifications-heading button { padding:0;border:0;background:transparent;color:#1769e0;font-size:.76rem;font-weight:600; }
+      .topbar-notification-item { display:flex;width:100%;gap:.75rem;padding:.85rem 1rem;border:0;border-bottom:1px solid #f0f3f7;background:#fff;text-align:left;white-space:normal; }
+      .topbar-notification-item:hover,.topbar-notification-item.unread { background:#f4f8ff; }
+      .topbar-notification-icon { width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:#eaf2ff;color:#1769e0;font-size:1.05rem; }
+      .topbar-notification-copy { min-width:0;display:block;flex:1; }
+      .topbar-notification-copy strong { display:block;color:#26364d;font-size:.82rem; }
+      .topbar-notification-copy span { display:block;margin-top:.2rem;color:#68788e;font-size:.75rem;line-height:1.4; }
+      .topbar-notification-copy small { display:block;margin-top:.35rem;color:#97a3b3;font-size:.68rem; }
+      .topbar-notifications-empty { padding:1.5rem 1rem;text-align:center;color:#8492a6;font-size:.82rem; }
+      .topbar-logout-form { margin:0; }
+      .topbar-logout { width:38px;height:38px;display:grid;place-items:center;border:1px solid #fee2e2;border-radius:11px;background:#fff7f7;color:#d64545;transition:background .18s,color .18s; }
+      .topbar-logout:hover { background:#d64545;color:#fff; }
+      .navbar-dropdown form .dropdown-item { width:100%;display:flex;align-items:center;border:0;background:transparent;text-align:left; }
       .text-primary { color: var(--barber-blue) !important; }
       a[style*="#9a55ff"] { color: var(--barber-blue) !important; }
       @media (max-width: 767.98px) {
@@ -106,10 +127,49 @@
                 </form>
               </div>
             </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle topbar-notification-toggle" id="notificationsDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ app()->getLocale() === 'fr' ? 'Notifications' : 'Notifications' }}">
+                <i class="mdi mdi-bell-outline"></i>
+                @if($unreadNotificationCount > 0)<span class="topbar-notification-count">{{ $unreadNotificationCount > 9 ? '9+' : $unreadNotificationCount }}</span>@endif
+              </a>
+              <div class="dropdown-menu dropdown-menu-end topbar-notifications-menu" aria-labelledby="notificationsDropdown">
+                <div class="topbar-notifications-heading">
+                  <strong>{{ app()->getLocale() === 'fr' ? 'Notifications' : 'Notifications' }}</strong>
+                  @if($unreadNotificationCount > 0)
+                    <form action="{{ route('notifications.read-all') }}" method="POST">@csrf<button type="submit">{{ app()->getLocale() === 'fr' ? 'Tout marquer comme lu' : 'Mark all as read' }}</button></form>
+                  @endif
+                </div>
+                @forelse($navNotifications as $notification)
+                  @php($notificationData = $notification->data ?? [])
+                  <form class="topbar-notification-form" action="{{ route('notifications.open', $notification->id) }}" method="POST">
+                    @csrf
+                    <button type="submit" class="topbar-notification-item {{ $notification->read_at ? '' : 'unread' }}">
+                      <span class="topbar-notification-icon"><i class="mdi mdi-calendar-check"></i></span>
+                      <span class="topbar-notification-copy">
+                        <strong>{{ app()->getLocale() === 'fr' ? 'Nouvelle réservation' : 'New reservation' }}</strong>
+                        <span>{{ app()->getLocale() === 'fr' ? (($notificationData['reservation_name'] ?? 'Un client') . ' · ' . ($notificationData['shop_name'] ?? 'Salon') . ' · ' . \Illuminate\Support\Carbon::parse($notificationData['date'] ?? now())->format('d/m/Y') . ' à ' . ($notificationData['time'] ?? '')) : (($notificationData['reservation_name'] ?? 'A client') . ' · ' . ($notificationData['shop_name'] ?? 'Shop') . ' · ' . \Illuminate\Support\Carbon::parse($notificationData['date'] ?? now())->format('m/d/Y') . ' at ' . ($notificationData['time'] ?? '')) }}</span>
+                        <small>{{ $notification->created_at->format('d/m/Y H:i') }}</small>
+                      </span>
+                    </button>
+                  </form>
+                @empty
+                  <div class="topbar-notifications-empty"><i class="mdi mdi-bell-check-outline d-block mb-2" style="font-size:1.5rem"></i>{{ app()->getLocale() === 'fr' ? 'Aucune notification pour le moment.' : 'No notifications yet.' }}</div>
+                @endforelse
+                @if($navNotifications->isNotEmpty())
+                  <a class="dropdown-item py-3 text-center small fw-bold text-primary" href="{{ route('admin.reservations.index') }}">{{ app()->getLocale() === 'fr' ? 'Voir les réservations' : 'View reservations' }}</a>
+                @endif
+              </div>
+            </li>
             <li class="nav-item d-none d-lg-block full-screen-link">
               <a class="nav-link">
                 <i class="mdi mdi-fullscreen" id="fullscreen-button"></i>
               </a>
+            </li>
+            <li class="nav-item d-none d-lg-flex align-items-center ms-2">
+              <form class="topbar-logout-form" action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="topbar-logout" title="Déconnexion" aria-label="Déconnexion"><i class="mdi mdi-logout-variant"></i></button>
+              </form>
             </li>
           </ul>
           <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">

@@ -41,6 +41,10 @@ class AdminReservationController extends Controller
             $query->where('status', $request->status);
         }
 
+        if ($request->filled('reservation')) {
+            $query->where('uuid', $request->query('reservation'));
+        }
+
         $reservations = $query->latest('id')->paginate(15)->withQueryString();
 
         return view('reservations.index', compact('reservations', 'stats'));

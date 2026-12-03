@@ -6,12 +6,15 @@ use App\Models\BarberMan;
 use App\Models\BarberShop;
 use App\Models\Reservation;
 use App\Models\Service;
+use App\Models\User;
+use App\Notifications\ReservationCreatedNotification;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Throwable;
 use Illuminate\Validation\ValidationException;
 
 class ReservationController extends Controller
@@ -327,6 +330,20 @@ class ReservationController extends Controller
                 ]);
             }
             throw $exception;
+        }
+
+        $shop = BarberShop::with('user')->find($shopId);
+        $recipients = User::query()->whereRaw('UPPER(role) = ?', [User::ADMIN])->get();
+        if ($shop?->user) {
+            $recipients->push($shop->user);
+        }
+
+        foreach ($recipients->unique('id') as $recipient) {
+            try {
+                $recipient->notify(new ReservationCreatedNotification($reservation, $shop?->name ?? 'Salon'));
+            } catch (Throwable $exception) {
+                report($exception);
+            }
         }
 
         $request->session()->forget(['reservation_service_ids', 'reservation_shop_id']);

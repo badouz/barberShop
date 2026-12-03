@@ -7,6 +7,7 @@ use App\Http\Controllers\BarberShopController;
 use App\Http\Controllers\BarberShopsImagesController;
 use App\Http\Controllers\DashBoardController;
 use App\Http\Controllers\ReservationController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -49,6 +50,10 @@ Route::middleware('auth')->group(function () {
     // Dashboard and session.
     Route::get('/dashboard', [DashBoardController::class, 'index'])->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::post('/notifications/read-all', [NotificationController::class, 'readAll'])
+        ->name('notifications.read-all');
+    Route::post('/notifications/{notification}/open', [NotificationController::class, 'open'])
+        ->name('notifications.open');
 
     // Admin Reservations Management.
     Route::get('/admin/reservations', [AdminReservationController::class, 'index'])
