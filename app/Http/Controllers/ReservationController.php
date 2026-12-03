@@ -8,6 +8,7 @@ use App\Models\Reservation;
 use App\Models\Service;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -15,6 +16,8 @@ use Illuminate\Validation\ValidationException;
 
 class ReservationController extends Controller
 {
+    private const BOOKING_TIMEZONE = 'Africa/Casablanca';
+
     public const APPOINTMENT_TIMES = [
         '09:00', '10:00', '11:00', '12:00', '14:00', '15:00',
         '16:00', '17:00', '18:00', '19:00', '20:00',
@@ -220,6 +223,7 @@ class ReservationController extends Controller
 
         $totalPrice = $selectedServices->sum('price');
         $totalDuration = $selectedServices->sum('duration');
+        $bookingNow = now(self::BOOKING_TIMEZONE);
 
         return view('reservation', [
             'shop'             => $shop,
@@ -228,7 +232,8 @@ class ReservationController extends Controller
             'totalDuration'    => $totalDuration,
             'barbers'          => $shop->barberMen,
             'appointmentTimes' => self::APPOINTMENT_TIMES,
-            'minimumDate'      => now()->toDateString(),
+            'minimumDate'      => $bookingNow->toDateString(),
+            'minimumBookingDateTime' => $bookingNow->copy()->addHours(2)->format('Y-m-d H:i:s'),
             'controller'       => $this,
         ]);
     }
@@ -242,9 +247,28 @@ class ReservationController extends Controller
             'name'          => ['required', 'string', 'max:120'],
             'phone'         => ['required', 'digits:10'],
             'barberman_id'  => ['required', 'integer', 'exists:barbermans,id'],
-            'date'          => ['required', 'date', 'after_or_equal:today'],
+            'date'          => ['required', 'date_format:Y-m-d'],
             'time'          => ['required', 'in:' . implode(',', self::APPOINTMENT_TIMES)],
         ]);
+
+        $bookingNow = now(self::BOOKING_TIMEZONE);
+        $requestedDate = Carbon::createFromFormat('!Y-m-d', $validated['date'], self::BOOKING_TIMEZONE);
+        if ($requestedDate->lt($bookingNow->copy()->startOfDay())) {
+            throw ValidationException::withMessages([
+                'date' => 'La date du rendez-vous ne peut pas être passée.',
+            ]);
+        }
+
+        $requestedDateTime = Carbon::createFromFormat(
+            'Y-m-d H:i',
+            $validated['date'] . ' ' . $validated['time'],
+            self::BOOKING_TIMEZONE
+        );
+        if ($requestedDateTime->lt($bookingNow->copy()->addHours(2))) {
+            throw ValidationException::withMessages([
+                'time' => 'La réservation doit être effectuée au moins 2 heures à l’avance.',
+            ]);
+        }
 
         $serviceIds = $request->session()->get('reservation_service_ids', []);
         $serviceIds = is_array($serviceIds) ? $serviceIds : [];

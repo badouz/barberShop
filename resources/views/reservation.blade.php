@@ -263,6 +263,11 @@
         .date-input:focus {
             border-color: var(--primary-blue);
         }
+        .date-hint {
+            margin-top: 8px;
+            color: var(--text-slate);
+            font-size: 0.82rem;
+        }
 
         /* Time Slots Grid */
         .slots-grid {
@@ -295,6 +300,12 @@
             background: var(--primary-blue);
             border-color: var(--primary-blue);
             color: #ffffff;
+        }
+        .slot-btn:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+            background: #f1f5f9;
+            color: #94a3b8;
         }
 
         /* Guest Inputs */
@@ -454,7 +465,7 @@
             @csrf
 
             <input type="hidden" name="barberman_id" id="input_barberman_id" value="{{ old('barberman_id', $barbers->first()->id ?? '') }}" required>
-            <input type="hidden" name="time" id="input_time" value="{{ old('time', '10:00') }}" required>
+            <input type="hidden" name="time" id="input_time" value="{{ old('time', '10:00') }}">
 
             <div class="booking-layout">
                 <!-- Left Column: Form Steps -->
@@ -514,10 +525,11 @@
                                name="date" 
                                id="input_date"
                                class="date-input" 
-                               value="{{ old('date', now()->toDateString()) }}" 
+                               value="{{ old('date', $minimumDate) }}"
                                min="{{ $minimumDate }}" 
                                required
                                onchange="updateDateDisplay(this.value)">
+                        <p class="date-hint">{{ __('Appointments must be booked at least 2 hours in advance.') }}</p>
                     </section>
 
                     <!-- Step 04: Choix de l'heure -->
@@ -642,7 +654,11 @@
             document.getElementById('disp_barber').textContent = name;
         }
 
+        const minimumBookingDateTime = @json($minimumBookingDateTime);
+        const hasBarbers = @json($barbers->isNotEmpty());
+
         function selectTime(btn) {
+            if (btn.disabled) return;
             document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
             btn.classList.add('selected');
             const val = btn.getAttribute('data-time');
@@ -658,11 +674,39 @@
             }
         }
 
+        function updateTimeAvailability() {
+            const dateInput = document.getElementById('input_date');
+            const timeInput = document.getElementById('input_time');
+            if (!dateInput || !timeInput) return;
+
+            const date = dateInput.value;
+            if (date) updateDateDisplay(date);
+            const available = [];
+
+            document.querySelectorAll('.slot-btn').forEach(button => {
+                const appointmentStart = `${date} ${button.dataset.time}:00`;
+                button.disabled = !date || date < dateInput.min || appointmentStart < minimumBookingDateTime;
+                button.classList.remove('selected');
+                if (!button.disabled) available.push(button);
+            });
+
+            const selected = available.find(button => button.dataset.time === timeInput.value) || available[0] || null;
+            if (selected) selected.classList.add('selected');
+            timeInput.value = selected ? selected.dataset.time : '';
+            document.getElementById('disp_time').textContent = selected ? selected.dataset.time : '—';
+            document.querySelectorAll('.btn-confirm').forEach(button => {
+                button.disabled = !hasBarbers || !selected;
+            });
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             const dateInput = document.getElementById('input_date');
+            if (dateInput && dateInput.value < dateInput.min) dateInput.value = dateInput.min;
             if (dateInput && dateInput.value) {
                 updateDateDisplay(dateInput.value);
             }
+            if (dateInput) dateInput.addEventListener('change', updateTimeAvailability);
+            updateTimeAvailability();
         });
     </script>
 </body>

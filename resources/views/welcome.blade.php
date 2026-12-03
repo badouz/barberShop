@@ -238,21 +238,20 @@
             gap: 10px;
         }
 
-        .categories-list {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            scrollbar-width: none;
-            padding-bottom: 2px;
+        .category-helper {
+            color: var(--text-slate);
+            font-size: 13px;
+            font-weight: 600;
         }
 
-        .categories-list::-webkit-scrollbar {
-            display: none;
+        .categories-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
         }
 
         .category-pill {
-            flex: 1;
-            min-width: 100px;
+            min-width: 0;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -291,11 +290,10 @@
             color: var(--primary-blue);
         }
 
-        .category-slogan {
-            font-size: 13.5px;
-            color: var(--primary-blue);
-            font-weight: 600;
-            padding-left: 2px;
+        @media (min-width: 768px) {
+            .categories-list {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
         }
 
         /* ==========================================================================
@@ -859,14 +857,16 @@
 
                     <!-- Categories Selector -->
                     <div class="categories-wrapper">
-                        <div class="categories-list" role="tablist" aria-label="Barbershop service categories">
-                            <!-- Haircut (Active by default) -->
+                        <p class="category-helper">{{ __('Filter shops by service') }}</p>
+                        <div class="categories-list" role="tablist" aria-label="{{ __('Filter shops by service') }}">
+                            <button type="button" class="category-pill active" data-category="all" role="tab" aria-selected="true">
+                                <span>{{ __('All shops') }}</span>
+                            </button>
                             <button type="button" 
-                                    class="category-pill active" 
+                                    class="category-pill"
                                     data-category="haircut" 
-                                    data-slogan="Precision cuts, expertly done."
                                     role="tab" 
-                                    aria-selected="true">
+                                    aria-selected="false">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <circle cx="6" cy="6" r="3"></circle>
                                     <circle cx="6" cy="18" r="3"></circle>
@@ -881,7 +881,6 @@
                             <button type="button" 
                                     class="category-pill" 
                                     data-category="beard" 
-                                    data-slogan="Beard shaping, trims & hot towel treatments."
                                     role="tab" 
                                     aria-selected="false">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -895,7 +894,6 @@
                             <button type="button" 
                                     class="category-pill" 
                                     data-category="styling" 
-                                    data-slogan="Modern styling, pomades & texturizing."
                                     role="tab" 
                                     aria-selected="false">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -908,10 +906,6 @@
                             </button>
                         </div>
 
-                        <!-- Active category tagline -->
-                        <p class="category-slogan" id="category-slogan" aria-live="polite">
-                            Precision cuts, expertly done.
-                        </p>
                     </div>
                 </div>
 
@@ -974,13 +968,12 @@
         document.addEventListener('DOMContentLoaded', function () {
             const searchInput = document.getElementById('search-input');
             const categoryPills = document.querySelectorAll('.category-pill');
-            const categorySlogan = document.getElementById('category-slogan');
             const shopItems = document.querySelectorAll('.shop-item');
             const emptyState = document.getElementById('empty-state');
             const shopsGrid = document.getElementById('shops-grid');
             const btnReset = document.getElementById('btn-reset');
 
-            let currentCategory = 'haircut';
+            let currentCategory = 'all';
             let searchQuery = '';
 
             function applyFilters() {
@@ -1016,7 +1009,6 @@
             categoryPills.forEach(pill => {
                 pill.addEventListener('click', function () {
                     const category = this.getAttribute('data-category');
-                    const slogan = this.getAttribute('data-slogan');
 
                     categoryPills.forEach(p => {
                         p.classList.remove('active');
@@ -1027,9 +1019,6 @@
                     this.setAttribute('aria-selected', 'true');
 
                     currentCategory = category;
-                    if (slogan && categorySlogan) {
-                        categorySlogan.textContent = slogan;
-                    }
 
                     applyFilters();
                 });
@@ -1049,16 +1038,13 @@
                     if (searchInput) searchInput.value = '';
                     searchQuery = '';
                     
-                    // Reset to Haircut by default
+                    // Reset to show all shops by default
                     categoryPills.forEach(p => {
-                        const isHaircut = p.getAttribute('data-category') === 'haircut';
-                        p.classList.toggle('active', isHaircut);
-                        p.setAttribute('aria-selected', isHaircut ? 'true' : 'false');
-                        if (isHaircut && categorySlogan) {
-                            categorySlogan.textContent = p.getAttribute('data-slogan');
-                        }
+                        const isAll = p.getAttribute('data-category') === 'all';
+                        p.classList.toggle('active', isAll);
+                        p.setAttribute('aria-selected', isAll ? 'true' : 'false');
                     });
-                    currentCategory = 'haircut';
+                    currentCategory = 'all';
 
                     applyFilters();
                 });
