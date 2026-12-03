@@ -227,9 +227,13 @@ class ReservationController extends Controller
         $validated = $request->validate([
             'name'          => ['required', 'string', 'max:120'],
             'phone'         => ['required', 'digits:10'],
+            'whatsapp'      => ['required', 'string', 'max:20', 'regex:/^\+?[0-9]{8,15}$/'],
             'barberman_id'  => ['required', 'integer', 'exists:barbermans,id'],
             'date'          => ['required', 'date_format:Y-m-d'],
             'time'          => ['required', 'in:' . implode(',', self::APPOINTMENT_TIMES)],
+        ], [
+            'whatsapp.required' => 'Veuillez saisir votre numéro WhatsApp.',
+            'whatsapp.regex' => 'Saisissez un numéro WhatsApp valide, avec indicatif international si nécessaire.',
         ]);
 
         $bookingNow = now(self::BOOKING_TIMEZONE);
@@ -315,6 +319,7 @@ class ReservationController extends Controller
                     'barbermans_id'   => $barber->id,
                     'name'            => $validated['name'],
                     'phone'           => $validated['phone'],
+                    'whatsapp'        => $validated['whatsapp'],
                     'status'          => 'confirmed',
                 ]);
 

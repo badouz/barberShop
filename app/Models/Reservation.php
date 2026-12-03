@@ -18,6 +18,7 @@ class Reservation extends Model
         'barbermans_id',
         'name',
         'phone',
+        'whatsapp',
         'status',
     ];
 

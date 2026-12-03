@@ -566,7 +566,7 @@
                                    value="{{ old('name', Auth::user()->name ?? '') }}" 
                                    required>
                         </div>
-                        <div class="form-group" style="margin-bottom:0;">
+                        <div class="form-group">
                             <label class="form-label" for="client_phone">{{ __('Numéro de téléphone') }} *</label>
                             <input type="tel" 
                                    name="phone" 
@@ -580,6 +580,21 @@
                                    title="Enter exactly 10 digits"
                                    value="{{ old('phone', Auth::user()->phone ?? '') }}" 
                                    required>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label" for="client_whatsapp">{{ __('Numéro WhatsApp') }} *</label>
+                            <input type="tel"
+                                   name="whatsapp"
+                                   id="client_whatsapp"
+                                   class="form-input"
+                                   placeholder="+212612345678"
+                                   inputmode="tel"
+                                   pattern="[+]?[0-9]{8,15}"
+                                   maxlength="16"
+                                   autocomplete="tel"
+                                   value="{{ old('whatsapp') }}"
+                                   required>
+                            <p class="date-hint">{{ __('This WhatsApp number will be used to send you the salon location and a reminder 2 hours before your appointment.') }}</p>
                         </div>
                     </section>
                 </div>

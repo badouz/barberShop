@@ -140,6 +140,7 @@ Dashboard Réservations - {{ auth()->user()->isBarberShop() ? (auth()->user()->b
                                 <th>#</th>
                                 <th>Client</th>
                                 <th>Téléphone</th>
+                                <th>WhatsApp</th>
                                 <th>Salon</th>
                                 <th>Barbier</th>
                                 <th>Prestations</th>
@@ -176,6 +177,7 @@ Dashboard Réservations - {{ auth()->user()->isBarberShop() ? (auth()->user()->b
                                             <span class="text-muted">—</span>
                                         @endif
                                     </td>
+                                    <td>{{ $res->whatsapp ?: '—' }}</td>
                                     <td>
                                         <span class="badge badge-outline-primary">{{ $shop?->name ?: 'N/A' }}</span>
                                     </td>

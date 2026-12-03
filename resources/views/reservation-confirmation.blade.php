@@ -233,6 +233,11 @@
                 </div>
 
                 <div class="detail-row">
+                    <span class="detail-label">{{ __('Numéro WhatsApp') }}</span>
+                    <span class="detail-val">{{ $reservation->whatsapp ?: '—' }}</span>
+                </div>
+
+                <div class="detail-row">
                     <span class="detail-label">{{ __('Barbier') }}</span>
                     <span class="detail-val">{{ $reservation->barberMan->name ?? __('Non assigné') }}</span>
                 </div>
