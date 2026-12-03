@@ -732,7 +732,6 @@
             }
 
             .featured-card {
-                height: 100%;
                 display: flex;
                 flex-direction: column;
             }
@@ -742,8 +741,8 @@
             }
 
             .featured-content {
-                flex: 1;
-                justify-content: space-between;
+                flex: none;
+                justify-content: flex-start;
                 padding: 24px;
             }
 
