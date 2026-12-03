@@ -238,12 +238,6 @@
             gap: 10px;
         }
 
-        .category-helper {
-            color: var(--text-slate);
-            font-size: 13px;
-            font-weight: 600;
-        }
-
         .categories-list {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -857,7 +851,6 @@
 
                     <!-- Categories Selector -->
                     <div class="categories-wrapper">
-                        <p class="category-helper">{{ __('Filter shops by service') }}</p>
                         <div class="categories-list" role="tablist" aria-label="{{ __('Filter shops by service') }}">
                             <button type="button" class="category-pill active" data-category="all" role="tab" aria-selected="true">
                                 <span>{{ __('All shops') }}</span>
