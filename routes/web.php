@@ -61,6 +61,8 @@ Route::middleware('auth')->group(function () {
     // Management resources.
     Route::resource('/barbermen', BarberManController::class);
     Route::resource('/barbershop', BarberShopController::class);
+    Route::post('/barbershop/{barbershop}/images', [BarberShopController::class, 'storeGalleryImages'])
+        ->name('barbershop.images.store');
     Route::patch('/barbershop/{barbershop}/status', [BarberShopController::class, 'toggleStatus'])
         ->name('barbershop.status');
     Route::resource('/services', ServiceController::class);
@@ -78,4 +80,6 @@ Route::middleware('auth')->group(function () {
         ->except(['update']);
     Route::post('/shop-images/{barberShopsImage}', [BarberShopsImagesController::class, 'update'])
         ->name('shop-images.update');
+    Route::patch('/shop-images/{barberShopsImage}/primary', [BarberShopsImagesController::class, 'setPrimary'])
+        ->name('shop-images.primary');
 });

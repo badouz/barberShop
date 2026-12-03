@@ -13,7 +13,7 @@ Edit Service: {{ $service->name }} - BarberShop
                     <h4 class="card-title mb-1">Edit Service: {{ $service->name }}</h4>
                     <p class="card-description mb-0">Update service information and manage gallery photos</p>
                 </div>
-                <a href="{{ route('services.index') }}" class="btn btn-light btn-icon-text">
+                <a href="{{ route('barbershop.show', $service->barbershop_id) }}" class="btn btn-light btn-icon-text">
                     <i class="mdi mdi-arrow-left me-1"></i> Back to Services
                 </a>
             </div>
@@ -110,7 +110,7 @@ Edit Service: {{ $service->name }} - BarberShop
                     <button type="submit" class="btn btn-gradient-primary me-2">
                         <i class="mdi mdi-content-save me-1"></i> Update Service
                     </button>
-                    <a href="{{ route('services.index') }}" class="btn btn-light">Cancel</a>
+                    <a href="{{ route('barbershop.show', $service->barbershop_id) }}" class="btn btn-light">Cancel</a>
                 </div>
             </form>
 

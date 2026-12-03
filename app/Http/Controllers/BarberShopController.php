@@ -14,7 +14,8 @@ class BarberShopController extends Controller
     {
         $user = Auth::user();
         $this->authorizeManagement();
-        $query = BarberShop::withCount(['barberMen', 'barberShopImages'])
+        $query = BarberShop::with(['barberShopImages' => fn ($images) => $images->orderByDesc('is_primary')->orderBy('id')])
+            ->withCount(['barberMen', 'services', 'barberShopImages'])
             ->orderByDesc('is_active')
             ->latest();
 
@@ -58,9 +59,27 @@ class BarberShopController extends Controller
     public function show(BarberShop $barbershop)
     {
         $this->authorizeShop($barbershop);
-        $barbershop->loadCount('barberMen')->load('barberShopImages');
+        $barbershop->load([
+            'barberMen' => fn ($barbers) => $barbers->orderBy('name'),
+            'services.serviceImages',
+            'barberShopImages' => fn ($images) => $images->orderByDesc('is_primary')->orderBy('id'),
+        ])->loadCount(['barberMen', 'services', 'barberShopImages']);
 
         return view('barbershop.show', compact('barbershop'));
+    }
+
+    public function storeGalleryImages(Request $request, BarberShop $barbershop)
+    {
+        $this->authorizeShop($barbershop);
+        $request->validate([
+            'images' => ['required', 'array', 'max:8'],
+            'images.*' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:4096'],
+        ]);
+
+        $this->storeImages($request, $barbershop);
+
+        return redirect()->route('barbershop.show', $barbershop)
+            ->with('success', 'Photos ajoutées à la galerie.');
     }
 
     public function edit(BarberShop $barbershop)
@@ -81,7 +100,7 @@ class BarberShopController extends Controller
         $barbershop->update($data);
         $this->storeImages($request, $barbershop);
 
-        return redirect()->route('barbershop.index')->with('success', 'Barbershop updated successfully.');
+        return redirect()->route('barbershop.show', $barbershop)->with('success', 'Salon mis à jour.');
     }
 
     public function toggleStatus(BarberShop $barbershop)
@@ -89,7 +108,7 @@ class BarberShopController extends Controller
         $this->authorizeShop($barbershop);
         $barbershop->update(['is_active' => !$barbershop->is_active]);
 
-        return redirect()->route('barbershop.index')->with(
+        return redirect()->route('barbershop.show', $barbershop)->with(
             'success',
             $barbershop->is_active ? 'Barbershop activated.' : 'Barbershop deactivated.'
         );

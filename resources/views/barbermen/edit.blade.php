@@ -49,7 +49,7 @@ BarberShop - Modifier un barber
         </div>
 
         <button type="submit" class="btn btn-gradient-primary me-2">Mettre à jour</button>
-        <a href="{{ route('barbermen.index') }}" class="btn btn-light">Annuler</a>
+        <a href="{{ route('barbershop.show', $barberMan->barbershop_id) }}" class="btn btn-light">Annuler</a>
       </form>
     </div>
   </div>

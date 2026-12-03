@@ -38,10 +38,12 @@ class ServiceController extends Controller
     /**
      * Show the form for creating a new service.
      */
-    public function create()
+    public function create(Request $request)
     {
-        $barbershops = BarberShop::all();
-        return view('services.create', compact('barbershops'));
+        $user = Auth::user();
+        $barbershops = $user->isAdmin() ? BarberShop::all() : $user->barberShops;
+        $selectedBarberShopId = $request->query('barbershop_id');
+        return view('services.create', compact('barbershops', 'selectedBarberShopId'));
     }
 
     /**
@@ -56,6 +58,8 @@ class ServiceController extends Controller
             'barbershop_id' => ['required', 'exists:barbershops,id'],
             'images.*' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,gif', 'max:4096'],
         ]);
+
+        $this->authorizeServiceShop((int) $validated['barbershop_id']);
 
         $service = Service::create([
             'name' => $validated['name'],
@@ -77,7 +81,7 @@ class ServiceController extends Controller
             }
         }
 
-        return redirect()->route('services.index')->with('success', 'Service created successfully!');
+        return redirect()->route('barbershop.show', $service->barbershop_id)->with('success', 'Prestation ajoutée.');
     }
 
     /**
@@ -94,8 +98,10 @@ class ServiceController extends Controller
      */
     public function edit(Service $service)
     {
+        $this->authorizeService($service);
         $service->load(['serviceImages', 'barberShop']);
-        $barbershops = BarberShop::all();
+        $user = Auth::user();
+        $barbershops = $user->isAdmin() ? BarberShop::all() : $user->barberShops;
         return view('services.edit', compact('service', 'barbershops'));
     }
 
@@ -104,6 +110,7 @@ class ServiceController extends Controller
      */
     public function update(Request $request, Service $service)
     {
+        $this->authorizeService($service);
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'price' => ['required', 'numeric', 'min:0'],
@@ -111,6 +118,8 @@ class ServiceController extends Controller
             'barbershop_id' => ['required', 'exists:barbershops,id'],
             'images.*' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,gif', 'max:4096'],
         ]);
+
+        $this->authorizeServiceShop((int) $validated['barbershop_id']);
 
         $service->update([
             'name' => $validated['name'],
@@ -133,7 +142,7 @@ class ServiceController extends Controller
             }
         }
 
-        return redirect()->route('services.index')->with('success', 'Service updated successfully!');
+        return redirect()->route('barbershop.show', $service->barbershop_id)->with('success', 'Prestation mise à jour.');
     }
 
     /**
@@ -141,6 +150,8 @@ class ServiceController extends Controller
      */
     public function destroy(Service $service)
     {
+        $this->authorizeService($service);
+        $shopId = $service->barbershop_id;
         foreach ($service->serviceImages as $image) {
             if ($image->path && Storage::disk('public')->exists($image->path)) {
                 Storage::disk('public')->delete($image->path);
@@ -150,7 +161,7 @@ class ServiceController extends Controller
 
         $service->delete();
 
-        return redirect()->route('services.index')->with('success', 'Service deleted successfully!');
+        return redirect()->route('barbershop.show', $shopId)->with('success', 'Prestation supprimée.');
     }
 
     /**
@@ -186,5 +197,21 @@ class ServiceController extends Controller
         $image->update(['is_primary' => true]);
 
         return back()->with('success', 'Primary image updated successfully!');
+    }
+
+    private function authorizeService(Service $service): void
+    {
+        $user = Auth::user();
+        if (!$user || (!$user->isAdmin() && (!$user->isBarberShop() || !in_array((int) $service->barbershop_id, $user->barberShopIds())))) {
+            abort(403);
+        }
+    }
+
+    private function authorizeServiceShop(int $shopId): void
+    {
+        $user = Auth::user();
+        if (!$user || (!$user->isAdmin() && (!$user->isBarberShop() || !in_array($shopId, $user->barberShopIds())))) {
+            abort(403);
+        }
     }
 }

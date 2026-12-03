@@ -231,27 +231,9 @@
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link {{ request()->routeIs('barbermen.*') ? 'active' : '' }}" href="{{ route('barbermen.index') }}">
-                <span class="menu-title">Barbers</span>
-                <i class="mdi mdi-account-tie menu-icon"></i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link {{ request()->routeIs('services.*') ? 'active' : '' }}" href="{{ route('services.index') }}">
-                <span class="menu-title">Services</span>
-                <i class="mdi mdi-content-cut menu-icon"></i>
-              </a>
-            </li>
-            <li class="nav-item">
               <a class="nav-link {{ request()->routeIs('barbershop.*') ? 'active' : '' }}" href="{{ route('barbershop.index') }}">
                 <span class="menu-title">Barbershops</span>
                 <i class="mdi mdi-store menu-icon"></i>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link {{ request()->routeIs('shop-images.*') ? 'active' : '' }}" href="{{ route('shop-images.index') }}">
-                <span class="menu-title">Shop Images</span>
-                <i class="mdi mdi-image-multiple menu-icon"></i>
               </a>
             </li>
             @if(Auth::user()->isAdmin())

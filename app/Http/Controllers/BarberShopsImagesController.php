@@ -68,8 +68,8 @@ class BarberShopsImagesController extends Controller
             'barbershop_id' => $validated['barbershop_id'],
         ]);
 
-        return redirect()->route('shop-images.index')
-                         ->with('success', 'Image uploadée avec succès!');
+        return redirect()->route('barbershop.show', $validated['barbershop_id'])
+            ->with('success', 'Photo ajoutée à la galerie.');
     }
 
     /**
@@ -123,8 +123,26 @@ class BarberShopsImagesController extends Controller
         $barberShopsImage->is_primary = $request->boolean('is_primary');
         $barberShopsImage->save();
 
-        return redirect()->route('shop-images.index')
-                         ->with('success', 'Image mise à jour avec succès!');
+        if ($barberShopsImage->is_primary) {
+            BarberShopsImage::where('barbershop_id', $barberShopsImage->barbershop_id)
+                ->where('id', '!=', $barberShopsImage->id)
+                ->update(['is_primary' => false]);
+        }
+
+        return redirect()->route('barbershop.show', $barberShopsImage->barbershop_id)
+            ->with('success', 'Photo mise à jour.');
+    }
+
+    public function setPrimary(BarberShopsImage $barberShopsImage)
+    {
+        $this->authorizeShopImage($barberShopsImage);
+
+        BarberShopsImage::where('barbershop_id', $barberShopsImage->barbershop_id)
+            ->update(['is_primary' => false]);
+        $barberShopsImage->update(['is_primary' => true]);
+
+        return redirect()->route('barbershop.show', $barberShopsImage->barbershop_id)
+            ->with('success', 'Photo de couverture mise à jour.');
     }
 
     /**
@@ -133,6 +151,7 @@ class BarberShopsImagesController extends Controller
     public function destroy(BarberShopsImage $barberShopsImage)
     {
         $this->authorizeShopImage($barberShopsImage);
+        $shopId = $barberShopsImage->barbershop_id;
 
         if ($barberShopsImage->path && Storage::disk('public')->exists($barberShopsImage->path)) {
             Storage::disk('public')->delete($barberShopsImage->path);
@@ -140,8 +159,12 @@ class BarberShopsImagesController extends Controller
 
         $barberShopsImage->delete();
 
-        return redirect()->route('shop-images.index')
-                         ->with('success', 'Image supprimée avec succès!');
+        if (!BarberShopsImage::where('barbershop_id', $shopId)->where('is_primary', true)->exists()) {
+            BarberShopsImage::where('barbershop_id', $shopId)->orderBy('id')->limit(1)->update(['is_primary' => true]);
+        }
+
+        return redirect()->route('barbershop.show', $shopId)
+            ->with('success', 'Photo supprimée.');
     }
 
     private function authorizeShopImage(BarberShopsImage $image): void

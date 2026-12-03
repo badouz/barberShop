@@ -13,7 +13,7 @@ Add New Service - BarberShop
                     <h4 class="card-title mb-1">Add New Service</h4>
                     <p class="card-description mb-0">Create a new service with pricing, duration, and photos</p>
                 </div>
-                <a href="{{ route('services.index') }}" class="btn btn-light btn-icon-text">
+                <a href="{{ $selectedBarberShopId ? route('barbershop.show', $selectedBarberShopId) : route('services.index') }}" class="btn btn-light btn-icon-text">
                     <i class="mdi mdi-arrow-left me-1"></i> Back to Services
                 </a>
             </div>
@@ -49,7 +49,7 @@ Add New Service - BarberShop
                             <select name="barbershop_id" id="barbershop_id" class="form-select form-control @error('barbershop_id') is-invalid @enderror" required>
                                 <option value="">-- Select Barber Shop --</option>
                                 @foreach($barbershops as $shop)
-                                    <option value="{{ $shop->id }}" {{ old('barbershop_id') == $shop->id ? 'selected' : '' }}>
+                                    <option value="{{ $shop->id }}" {{ old('barbershop_id', $selectedBarberShopId) == $shop->id ? 'selected' : '' }}>
                                         {{ $shop->name }} (Benguerir)
                                     </option>
                                 @endforeach
@@ -104,7 +104,7 @@ Add New Service - BarberShop
                     <button type="submit" class="btn btn-gradient-primary me-2">
                         <i class="mdi mdi-content-save me-1"></i> Save Service
                     </button>
-                    <a href="{{ route('services.index') }}" class="btn btn-light">Cancel</a>
+                    <a href="{{ $selectedBarberShopId ? route('barbershop.show', $selectedBarberShopId) : route('services.index') }}" class="btn btn-light">Cancel</a>
                 </div>
             </form>
         </div>

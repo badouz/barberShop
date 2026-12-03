@@ -26,7 +26,7 @@ class BarberManController extends Controller
         return view('barbermen.index', compact('barberMen'));
     }
 
-    public function create()
+    public function create(Request $request)
     {
         $user = Auth::user();
         $this->authorizeManagement();
@@ -34,7 +34,9 @@ class BarberManController extends Controller
             ? BarberShop::all()
             : $user->barberShops;
 
-        return view('barbermen.create', compact('allBarberShops'));
+        $selectedBarberShopId = $request->query('barbershop_id');
+
+        return view('barbermen.create', compact('allBarberShops', 'selectedBarberShopId'));
     }
 
     public function store(Request $request)
@@ -54,9 +56,9 @@ class BarberManController extends Controller
             }
         }
 
-        BarberMan::create($validated);
+        $barberMan = BarberMan::create($validated);
 
-        return redirect()->route('barbermen.index')
+        return redirect()->route('barbershop.show', $barberMan->barbershop_id)
             ->with('success', 'Barber Man created successfully');
     }
 
@@ -99,9 +101,10 @@ class BarberManController extends Controller
             }
         }
 
+        $previousShopId = $barberman->barbershop_id;
         $barberman->update($validated);
 
-        return redirect()->route('barbermen.index')
+        return redirect()->route('barbershop.show', $validated['barbershop_id'] ?: $previousShopId)
             ->with('success', 'Barber Man updated successfully');
     }
 
@@ -112,11 +115,11 @@ class BarberManController extends Controller
         try {
             $barberman->delete();
         } catch (QueryException $e) {
-            return redirect()->route('barbermen.index')
+            return redirect()->route('barbershop.show', $barberman->barbershop_id)
                 ->with('error', 'This barber is reserved and cannot be deleted');
         }
 
-        return redirect()->route('barbermen.index')
+        return redirect()->route('barbershop.show', $barberman->barbershop_id)
             ->with('success', 'Barber Man deleted successfully');
     }
 

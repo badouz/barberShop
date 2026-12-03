@@ -37,7 +37,7 @@ BarberShop - Ajouter un barber
                   id="barbershop_id" name="barbershop_id">
             <option value="">-- Choisir --</option>
             @foreach($allBarberShops as $barberShop)
-              <option value="{{ $barberShop->id }}" @selected(old('barbershop_id') == $barberShop->id)>
+              <option value="{{ $barberShop->id }}" @selected(old('barbershop_id', $selectedBarberShopId) == $barberShop->id)>
                 {{ $barberShop->name }}
               </option>
             @endforeach
@@ -48,7 +48,7 @@ BarberShop - Ajouter un barber
         </div>
 
         <button type="submit" class="btn btn-gradient-primary me-2">Enregistrer</button>
-        <a href="{{ route('barbermen.index') }}" class="btn btn-light">Annuler</a>
+        <a href="{{ $selectedBarberShopId ? route('barbershop.show', $selectedBarberShopId) : route('barbermen.index') }}" class="btn btn-light">Annuler</a>
       </form>
     </div>
   </div>
