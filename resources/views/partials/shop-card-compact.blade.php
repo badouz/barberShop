@@ -31,6 +31,7 @@
             </svg>
             <span>{{ $shop['location'] }}</span>
         </p>
+        <p class="shop-barber-count" style="font-size:.82rem;color:#64748b;margin:4px 0 0">{{ $shop['barbers_cnt'] }} {{ __('barbers') }}</p>
 
         <div class="compact-bottom">
             <div class="compact-price">

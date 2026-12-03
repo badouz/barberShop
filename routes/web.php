@@ -61,6 +61,8 @@ Route::middleware('auth')->group(function () {
     // Management resources.
     Route::resource('/barbermen', BarberManController::class);
     Route::resource('/barbershop', BarberShopController::class);
+    Route::patch('/barbershop/{barbershop}/status', [BarberShopController::class, 'toggleStatus'])
+        ->name('barbershop.status');
     Route::resource('/services', ServiceController::class);
     Route::resource('/users', UserController::class);
 

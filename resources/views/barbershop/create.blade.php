@@ -27,7 +27,7 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('barbershop.store') }}" class="forms-sample">
+            <form method="POST" action="{{ route('barbershop.store') }}" class="forms-sample" enctype="multipart/form-data">
                 @csrf
                 <div class="row">
                     <div class="col-md-6">
@@ -42,13 +42,17 @@
 
                     <div class="col-md-6">
                         <div class="form-group mb-3">
-                            <label for="city" class="form-label fw-bold">Ville <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control @error('city') is-invalid @enderror" id="city" name="city" value="{{ old('city') }}" placeholder="ex: Ben Guerir" required />
-                            @error('city')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            <label for="city" class="form-label fw-bold">Ville</label>
+                            <input type="text" class="form-control" id="city" value="Benguerir" readonly />
                         </div>
                     </div>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="shop-images" class="form-label fw-bold">Barbershop photos</label>
+                    <input type="file" class="form-control @error('images.*') is-invalid @enderror" id="shop-images" name="images[]" accept="image/jpeg,image/png,image/webp" multiple>
+                    <small class="form-text text-muted">Upload up to 8 photos (4 MB each). The first photo becomes the cover.</small>
+                    @error('images.*') <div class="invalid-feedback">{{ $message }}</div> @enderror
                 </div>
 
                 <div class="row">

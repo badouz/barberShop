@@ -3,11 +3,11 @@
 @section('title', 'Liste des barbershops')
 
 @section('content')
-<h2 class="mb-4 fw-bold text-dark">List des barbershops</h2>
+<h2 class="mb-4 fw-bold text-dark">Barbershops</h2>
 
 <div class="card-custom">
     <div class="mb-4">
-        <a href="{{ route('barbershop.create') }}" class="text-decoration-none fw-bold" style="color: #9a55ff;">
+        <a href="{{ route('barbershop.create') }}" class="btn btn-primary fw-bold">
             Ajouter un nouveau barbershop
         </a>
     </div>
@@ -26,19 +26,22 @@
                     <th>modifier</th>
                     <th>supprimer</th>
                     <th>Services</th>
+                    <th>Barbers</th>
+                    <th>Status</th>
+                    <th>Photos</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach($barbershops as $barbershop)
                 <tr>
                     <td>{{ $barbershop->name }}</td>
-                    <td>{{ $barbershop->city }}</td>
+                    <td>Benguerir</td>
                     <td>{{ $barbershop->address }}</td>
                     <td>{{ $barbershop->zip }}</td>
                     <td>{{ $barbershop->latitude }}</td>
                     <td>{{ $barbershop->Longitude }}</td>
                     <td>
-                        <a href="{{ route('barbershop.show', ['barbershop' => $barbershop->id]) }}" class="text-decoration-none" style="color: #9a55ff;">
+                        <a href="{{ route('barbershop.show', ['barbershop' => $barbershop->id]) }}" class="text-decoration-none text-primary">
                             Afficher
                         </a>
                     </td>
@@ -59,6 +62,20 @@
                             Services
                         </a>
                     </td>
+                    <td>{{ $barbershop->barber_men_count }}</td>
+                    <td>
+                        <span class="badge {{ $barbershop->is_active ? 'bg-success' : 'bg-secondary' }}">
+                            {{ $barbershop->is_active ? 'Active' : 'Disabled' }}
+                        </span>
+                        <form method="POST" action="{{ route('barbershop.status', $barbershop) }}" class="mt-2">
+                            @csrf
+                            @method('PATCH')
+                            <button type="submit" class="btn btn-sm {{ $barbershop->is_active ? 'btn-outline-danger' : 'btn-outline-success' }}">
+                                {{ $barbershop->is_active ? 'Disable' : 'Enable' }}
+                            </button>
+                        </form>
+                    </td>
+                    <td>{{ $barbershop->barber_shop_images_count ?? $barbershop->barberShopImages()->count() }}</td>
                 </tr>
                 @endforeach
             </tbody>

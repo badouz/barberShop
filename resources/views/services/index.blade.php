@@ -64,7 +64,7 @@ Services Management - BarberShop
                                     </span>
                                 </td>
                                 <td>
-                                    <span class="text-success fw-bold">${{ number_format($service->price, 2) }}</span>
+                                    <span class="text-success fw-bold">{{ number_format($service->price, 2) }} DH</span>
                                 </td>
                                 <td>
                                     <span class="text-muted"><i class="mdi mdi-clock-outline me-1"></i> {{ $service->duration }} mins</span>

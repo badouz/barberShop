@@ -28,7 +28,7 @@
                     <div class="card bg-light border-0">
                         <div class="card-body">
                             <h6 class="text-muted text-uppercase mb-2">Price</h6>
-                            <h2 class="text-success font-weight-bold mb-0">${{ number_format($service->price, 2) }}</h2>
+                            <h2 class="text-success font-weight-bold mb-0">{{ number_format($service->price, 2) }} DH</h2>
                         </div>
                     </div>
                 </div>
@@ -45,7 +45,7 @@
                         <div class="card-body">
                             <h6 class="text-muted text-uppercase mb-2">Barber Shop</h6>
                             <h3 class="text-dark font-weight-bold mb-0">{{ $service->barberShop->name ?? 'N/A' }}</h3>
-                            <small class="text-muted">{{ $service->barberShop->city ?? '' }} {{ $service->barberShop->address ?? '' }}</small>
+                            <small class="text-muted">Benguerir {{ $service->barberShop->address ?? '' }}</small>
                         </div>
                     </div>
                 </div>

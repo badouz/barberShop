@@ -27,7 +27,7 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('barbershop.update', $barbershop) }}" class="forms-sample">
+            <form method="POST" action="{{ route('barbershop.update', $barbershop) }}" class="forms-sample" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
 
@@ -44,14 +44,28 @@
 
                     <div class="col-md-6">
                         <div class="form-group mb-3">
-                            <label for="city" class="form-label fw-bold">Ville <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control @error('city') is-invalid @enderror" id="city" name="city" value="{{ old('city', $barbershop->city) }}" required />
-                            @error('city')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            <label for="city" class="form-label fw-bold">Ville</label>
+                            <input type="text" class="form-control" id="city" value="Benguerir" readonly />
                         </div>
                     </div>
                 </div>
+
+                <div class="form-group mb-4">
+                    <label for="shop-images" class="form-label fw-bold">Add photos to the gallery</label>
+                    <input type="file" class="form-control @error('images.*') is-invalid @enderror" id="shop-images" name="images[]" accept="image/jpeg,image/png,image/webp" multiple>
+                    <small class="form-text text-muted">Select multiple photos at once (up to 8, 4 MB each).</small>
+                    @error('images.*') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                </div>
+
+                @if($barbershop->barberShopImages->isNotEmpty())
+                    <div class="row g-3 mb-4">
+                        @foreach($barbershop->barberShopImages as $image)
+                            <div class="col-6 col-md-3">
+                                <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($image->path) }}" alt="{{ $barbershop->name }}" class="img-fluid rounded" style="height:120px;width:100%;object-fit:cover">
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
 
                 <div class="row">
                     <div class="col-md-8">

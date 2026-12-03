@@ -19,7 +19,13 @@ class BarberShop extends Model
         'latitude',
         'Longitude',
         'user_id',
+        'is_active',
     ];
+
+    protected function casts(): array
+    {
+        return ['is_active' => 'boolean'];
+    }
 
 
     public function barberMen(): HasMany

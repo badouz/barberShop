@@ -64,7 +64,7 @@ class ReservationController extends Controller
                 'services.primaryImage',
                 'barberMen',
                 'barberShopImages',
-            ])->get();
+            ])->where('is_active', true)->oldest()->get();
         } catch (\Throwable $e) {
             $shops = collect();
         }
@@ -95,8 +95,8 @@ class ReservationController extends Controller
                 'name'        => $shop->name,
                 'rating'      => 4.9,
                 'address'     => $shop->address ?: 'Adresse non renseignée',
-                'city'        => $shop->city ?: 'Ville',
-                'location'    => trim(($shop->address ?: '') . ' · ' . ($shop->city ?: '')),
+                'city'        => 'Benguerir',
+                'location'    => trim(($shop->address ?: '') . ' · Benguerir'),
                 'price_from'  => $minPrice !== null ? $minPrice : null,
                 'image'       => $this->shopImage($shop),
                 'services_cnt'=> $shop->services->count(),
@@ -117,7 +117,10 @@ class ReservationController extends Controller
      */
     public function services(Request $request)
     {
-        $allShops = BarberShop::with(['services.serviceImages', 'services.primaryImage', 'barberShopImages'])->get();
+        $allShops = BarberShop::with(['services.serviceImages', 'services.primaryImage', 'barberShopImages'])
+            ->where('is_active', true)
+            ->oldest()
+            ->get();
 
         $shopId = $request->query('shop_id', session('reservation_shop_id'));
 
@@ -128,7 +131,7 @@ class ReservationController extends Controller
                 'services.primaryImage',
                 'barberMen',
                 'barberShopImages',
-            ])->find($shopId);
+            ])->where('is_active', true)->find($shopId);
         }
 
         // If no shop chosen yet, default to first shop if available
@@ -158,7 +161,9 @@ class ReservationController extends Controller
             'shop_id'       => ['nullable', 'integer', 'exists:barbershops,id'],
         ]);
 
-        $services = Service::whereIn('id', $validated['service_ids'])->get();
+        $services = Service::whereIn('id', $validated['service_ids'])
+            ->whereHas('barberShop', fn ($query) => $query->where('is_active', true))
+            ->get();
 
         if ($services->count() !== count($validated['service_ids'])) {
             throw ValidationException::withMessages([
@@ -234,7 +239,7 @@ class ReservationController extends Controller
     {
         $validated = $request->validate([
             'name'          => ['required', 'string', 'max:120'],
-            'phone'         => ['required', 'string', 'max:30'],
+            'phone'         => ['required', 'digits:10'],
             'barberman_id'  => ['required', 'integer', 'exists:barbermans,id'],
             'date'          => ['required', 'date', 'after_or_equal:today'],
             'time'          => ['required', 'in:' . implode(',', self::APPOINTMENT_TIMES)],
@@ -249,7 +254,9 @@ class ReservationController extends Controller
             ]);
         }
 
-        $services = Service::whereIn('id', $serviceIds)->get();
+        $services = Service::whereIn('id', $serviceIds)
+            ->whereHas('barberShop', fn ($query) => $query->where('is_active', true))
+            ->get();
         if ($services->isEmpty()) {
             throw ValidationException::withMessages([
                 'services' => 'Les prestations sélectionnées ne sont plus disponibles.',

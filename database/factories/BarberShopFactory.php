@@ -21,7 +21,7 @@ class BarberShopFactory extends Factory
         return [
             'name' => fake()->company(),
             'address' => fake()->streetAddress(),
-            'city' => fake()->city(),
+            'city' => 'Benguerir',
             'zip' => fake()->postcode(),
             'latitude' => fake()->latitude(),
             'Longitude' => fake()->longitude(),

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <link rel="icon" type="image/png" href="{{ asset('assets/images/logoC.png') }}">
     <title>{{ __('Finaliser votre réservation — CHAIR') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -415,7 +416,8 @@
             }
         }
     </style>
-</head>
+    @include('partials.analytics')
+  </head>
 <body>
 
     <!-- Header -->
@@ -443,7 +445,7 @@
             </div>
             <div class="shop-info">
                 <h2>{{ $shop->name }}</h2>
-                <p>{{ $shop->address }}, {{ $shop->city }}</p>
+                <p>{{ $shop->address }}, Benguerir</p>
             </div>
         </div>
 
@@ -559,6 +561,11 @@
                                    id="client_phone" 
                                    class="form-input" 
                                    placeholder="Ex. 0612345678" 
+                                   inputmode="numeric"
+                                   pattern="[0-9]{10}"
+                                   minlength="10"
+                                   maxlength="10"
+                                   title="Enter exactly 10 digits"
                                    value="{{ old('phone', Auth::user()->phone ?? '') }}" 
                                    required>
                         </div>
@@ -602,7 +609,7 @@
                             <span class="total-price">{{ number_format($totalPrice, 2) }} DH</span>
                         </div>
 
-                        <button type="submit" class="btn-confirm">
+                        <button type="submit" class="btn-confirm" @disabled($barbers->isEmpty())>
                             Confirmer et Envoyer ma réservation
                         </button>
                         <p style="text-align:center; color:var(--text-muted); font-size:0.78rem; margin-top:10px;">
@@ -618,7 +625,7 @@
                     <div style="font-size:0.75rem; color:var(--text-slate); font-weight:700;">{{ __('TOTAL ESTIMÉ') }}</div>
                     <div style="font-size:1.35rem; font-weight:800; color:var(--primary-blue);">{{ $totalPrice }} DH</div>
                 </div>
-                <button type="submit" class="btn-confirm" style="width:auto; padding:12px 24px;">
+                <button type="submit" class="btn-confirm" style="width:auto; padding:12px 24px;" @disabled($barbers->isEmpty())>
                     Confirmer
                 </button>
             </div>

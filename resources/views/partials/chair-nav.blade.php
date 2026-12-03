@@ -92,6 +92,13 @@
         min-width: 120px;
     }
 
+    .site-logo {
+        display: block;
+        width: 84px;
+        height: 58px;
+        object-fit: contain;
+    }
+
     @media (min-width: 1024px) {
         .header-inner {
             height: 76px;
@@ -107,6 +114,12 @@
         .header-balance {
             display: flex;
         }
+    }
+
+    @media (max-width: 480px) {
+        .brand-group { min-width: 80px; }
+        .site-logo { width: 72px; height: 50px; }
+        .header-balance { min-width: 0; }
     }
 
     /* ─── Mobile Fixed Bottom Navigation (< 1024px) ─────────────── */
@@ -165,18 +178,8 @@
 <header class="site-header">
     <div class="container">
         <div class="header-inner">
-            <!-- Brand logo with blue scissors -->
             <a href="{{ route('index') }}" class="brand-group" aria-label="CHAIR Home">
-                <span class="brand-icon">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="6" cy="6" r="3"></circle>
-                        <circle cx="6" cy="18" r="3"></circle>
-                        <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
-                        <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
-                        <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
-                    </svg>
-                </span>
-                <span class="brand-name">CHAIR</span>
+                <img src="{{ asset('assets/images/logoC.png') }}" alt="7assen Barber Shop" class="site-logo">
             </a>
 
             <!-- Centered Desktop Navigation (laptop only >= 1024px) -->
@@ -187,14 +190,7 @@
 
             <!-- Spacer balancing the logo so navigation remains centered -->
             <div class="header-balance">
-                <form action="{{ route('language.switch') }}" method="post" aria-label="{{ __('Choose language') }}">
-                    @csrf
-                    <label class="visually-hidden" for="site-language">{{ __('Language') }}</label>
-                    <select id="site-language" name="locale" onchange="this.form.submit()" class="form-select form-select-sm" style="width:auto">
-                        <option value="fr" @selected(app()->getLocale() === 'fr')>{{ __('Français') }}</option>
-                        <option value="en" @selected(app()->getLocale() === 'en')>{{ __('English') }}</option>
-                    </select>
-                </form>
+                @include('partials.language-switch')
             </div>
         </div>
     </div>

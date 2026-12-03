@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <link rel="icon" type="image/png" href="{{ asset('assets/images/logoC.png') }}">
     <title>{{ __('Réservation confirmée — CHAIR') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -192,7 +193,8 @@
             background: var(--primary-blue-hover);
         }
     </style>
-</head>
+    @include('partials.analytics')
+  </head>
 <body>
 
     @include('partials.chair-nav')
@@ -215,7 +217,7 @@
                     </div>
                     <div class="shop-meta">
                         <h2>{{ $shop->name ?? 'Salon' }}</h2>
-                        <p>{{ $shop->address ?? '' }}, {{ $shop->city ?? '' }}</p>
+                        <p>{{ $shop->address ?? '' }}, Benguerir</p>
                     </div>
                     <span class="badge-status">{{ __('Confirmée') }}</span>
                 </div>

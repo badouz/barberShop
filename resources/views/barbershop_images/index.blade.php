@@ -62,6 +62,12 @@
                 </div>
             @endif
 
+            @if($images->hasPages())
+                <div class="d-flex justify-content-center mt-3">
+                    {{ $images->links() }}
+                </div>
+            @endif
+
         </div>
     </div>
 </div>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Purple Dashboard')</title>
+    <link rel="icon" type="image/png" href="{{ asset('assets/images/logoC.png') }}">
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- FontAwesome pour les icônes -->
@@ -89,22 +90,23 @@
         }
         /* Bouton violet (Purple) */
         .btn-purple {
-            background: linear-gradient(to right, #da8cff, #9a55ff);
+            background: linear-gradient(120deg, #2b83f6, #1454b8);
             border: none;
             color: white;
         }
         .btn-purple:hover {
-            background: linear-gradient(to right, #c77aee, #8742e8);
+            background: #1454b8;
             color: white;
         }
     </style>
-</head>
+    @include('partials.analytics')
+  </head>
 <body>
 
     <!-- Sidebar -->
     <div class="sidebar">
         <div class="sidebar-brand">
-            <i class="fa-solid fa-layer-group me-2"></i> Purple
+            <a href="{{ route('dashboard') }}"><img src="{{ asset('assets/images/logoC.png') }}" alt="7assen Barber Shop" style="width:130px;height:90px;object-fit:contain"></a>
         </div>
         <div class="user-profile">
             <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="User">

@@ -18,7 +18,15 @@
     <!-- Layout styles -->
     <link rel="stylesheet" href="/assets/css/style.css">
     <!-- End layout styles -->
-    <link rel="shortcut icon" href="/assets/images/favicon.png" />
+    <link rel="icon" type="image/png" href="{{ asset('assets/images/logoC.png') }}">
+    <style>
+      .auth-form-light { border-top: 4px solid #1769e0; border-radius: 18px; box-shadow: 0 18px 48px rgba(15, 45, 90, .12); }
+      .auth-form-light .brand-logo img { width: 132px; height: 106px; object-fit: contain; }
+      .btn-gradient-primary, .auth-form-btn { background: linear-gradient(120deg, #2b83f6, #1454b8) !important; border-color: #1769e0 !important; }
+      .auth-link, .text-primary { color: #1769e0 !important; }
+      @media (max-width: 575.98px) { .auth-form-light { padding: 1.5rem !important; } }
+    </style>
+      @include('partials.analytics')
   </head>
   <body>
     <div class="container-scroller">
@@ -28,7 +36,7 @@
             <div class="col-lg-4 mx-auto">
               <div class="auth-form-light text-left p-5">
                 <div class="brand-logo">
-                  <img src="/assets/images/logo.svg">
+                  <a href="{{ route('index') }}" aria-label="Go to the homepage"><img src="{{ asset('assets/images/logoC.png') }}" alt="7assen Barber Shop"></a>
                 </div>
                 <h4>Hello! let's get started</h4>
                 <h6 class="font-weight-light">Sign in to continue.</h6>

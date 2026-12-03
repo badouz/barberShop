@@ -23,7 +23,7 @@ class UserController extends Controller
     {
         $this->authorizeAdmin();
 
-        $users = User::latest()->get();
+        $users = User::latest()->paginate(15);
 
         return view('users.index', compact('users'));
     }
@@ -70,7 +70,7 @@ class UserController extends Controller
     {
         $this->authorizeAdmin();
         $user = User::findOrFail($id);
-        return view('auth.show', compact('user'));
+        return view('users.show', compact('user'));
     }
 
     /**
@@ -80,7 +80,7 @@ class UserController extends Controller
     {
         $this->authorizeAdmin();
         $user = User::findOrFail($id);
-        return view('auth.edit', compact('user'));
+        return view('users.edit', compact('user'));
     }
 
     /**

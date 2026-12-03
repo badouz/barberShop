@@ -1,4 +1,4 @@
-@extends('layouts.primary')
+@extends('layout.primary')
 
 @section('title', 'Liste des utilisateurs')
 
@@ -51,6 +51,9 @@
                 @endforeach
             </tbody>
         </table>
+    </div>
+    <div class="d-flex justify-content-center mt-3">
+        {{ $users->links() }}
     </div>
 </div>
 @endsection

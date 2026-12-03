@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <link rel="icon" type="image/png" href="{{ asset('assets/images/logoC.png') }}">
     <title>{{ __('Choisir vos prestations — CHAIR') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -349,7 +350,8 @@
             transform: none;
         }
     </style>
-</head>
+    @include('partials.analytics')
+  </head>
 <body>
 
     <!-- Header -->
@@ -386,7 +388,7 @@
                         <a href="{{ route('reservation.services', ['shop_id' => $s->id]) }}" 
                            class="shop-pill {{ ($currentShop && $currentShop->id === $s->id) ? 'active' : '' }}">
                             <span>{{ $s->name }}</span>
-                            <span style="opacity:0.75; font-size:0.8rem;">({{ $s->city }})</span>
+                            <span style="opacity:0.75; font-size:0.8rem;">(Benguerir)</span>
                         </a>
                     @endforeach
                 </div>
@@ -401,7 +403,7 @@
                 </div>
                 <div class="banner-info">
                     <h2>{{ $currentShop->name }}</h2>
-                    <p>{{ $currentShop->address }}, {{ $currentShop->city }} · ★ 4.9</p>
+                    <p>{{ $currentShop->address }}, Benguerir · ★ 4.9</p>
                 </div>
             </div>
 

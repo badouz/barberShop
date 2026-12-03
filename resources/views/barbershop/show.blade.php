@@ -22,16 +22,18 @@
                     <th>Zip</th>
                     <th>Latitude</th>
                     <th>Longitude</th>
+                    <th>Barbers</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <td>{{ $barbershop->name }}</td>
-                    <td>{{ $barbershop->city }}</td>
+                    <td>Benguerir</td>
                     <td>{{ $barbershop->address }}</td>
                     <td>{{ $barbershop->zip }}</td>
                     <td>{{ $barbershop->latitude }}</td>
                     <td>{{ $barbershop->Longitude }}</td>
+                    <td>{{ $barbershop->barber_men_count }}</td>
                 </tr>
             </tbody>
         </table>

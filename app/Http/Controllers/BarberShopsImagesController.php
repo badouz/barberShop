@@ -23,7 +23,7 @@ class BarberShopsImagesController extends Controller
             $query->whereIn('barbershop_id', $shopIds);
         }
 
-        $images = $query->latest()->get();
+        $images = $query->latest()->paginate(12)->withQueryString();
 
         return view('barbershop_images.index', compact('images'));
     }

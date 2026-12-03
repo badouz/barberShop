@@ -2,114 +2,147 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\BarberShop;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class BarberShopController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    private const CITY = 'Benguerir';
+
     public function index()
     {
         $user = Auth::user();
+        $this->authorizeManagement();
+        $query = BarberShop::withCount(['barberMen', 'barberShopImages'])->latest();
 
         if ($user && $user->isAdmin()) {
-            $barbershops = BarberShop::latest()->paginate(10);
+            // Administrators can manage every shop.
+        } elseif ($user && $user->isBarberShop()) {
+            $query->where('user_id', $user->id);
         } else {
-            $barbershops = $user->barberShops()->latest()->paginate(10);
+            abort(403);
         }
-        
+
+        $barbershops = $query->paginate(10);
+
         return view('barbershop.index', compact('barbershops'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
+        $this->authorizeManagement();
+
         return view('barbershop.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'city' => ['required', 'string', 'max:100'],
-            'address' => ['required', 'string', 'max:255'],
-            'zip' => ['required', 'string', 'max:20'],
-            'latitude' => ['required', 'numeric', 'between:-90,90'],
-            'Longitude' => ['required', 'numeric', 'between:-180,180'],
+        $this->authorizeManagement();
+        $data = $request->validate($this->shopRules());
+        unset($data['images']);
+
+        $barbershop = BarberShop::create([
+            ...$data,
+            'city' => self::CITY,
+            'user_id' => Auth::id(),
         ]);
 
-        $data['user_id'] = Auth::id();
-        BarberShop::create($data);
-        return redirect()->route('barbershop.index')->with('success', 'Barbershop créé avec succès!');
+        $this->storeImages($request, $barbershop);
+
+        return redirect()->route('barbershop.index')->with('success', 'Barbershop created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(BarberShop $barbershop)
     {
         $this->authorizeShop($barbershop);
+        $barbershop->loadCount('barberMen')->load('barberShopImages');
 
-        return view('barbershop.show', ['barbershop' => $barbershop]);
+        return view('barbershop.show', compact('barbershop'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(BarberShop $barbershop)
     {
         $this->authorizeShop($barbershop);
+        $barbershop->load('barberShopImages');
 
-        return view('barbershop.edit', ['barbershop' => $barbershop]);
+        return view('barbershop.edit', compact('barbershop'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, BarberShop $barbershop)
     {
         $this->authorizeShop($barbershop);
-
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'city' => ['required', 'string', 'max:100'],
-            'address' => ['required', 'string', 'max:255'],
-            'zip' => ['required', 'string', 'max:20'],
-            'latitude' => ['required', 'numeric', 'between:-90,90'],
-            'Longitude' => ['required', 'numeric', 'between:-180,180'],
-        ]);
+        $data = $request->validate($this->shopRules());
+        unset($data['images']);
+        $data['city'] = self::CITY;
 
         $barbershop->update($data);
-        return redirect()->route('barbershop.index')->with('success', 'Barbershop mis à jour avec succès!');
+        $this->storeImages($request, $barbershop);
+
+        return redirect()->route('barbershop.index')->with('success', 'Barbershop updated successfully.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    public function toggleStatus(BarberShop $barbershop)
+    {
+        $this->authorizeShop($barbershop);
+        $barbershop->update(['is_active' => !$barbershop->is_active]);
+
+        return redirect()->route('barbershop.index')->with(
+            'success',
+            $barbershop->is_active ? 'Barbershop activated.' : 'Barbershop deactivated.'
+        );
+    }
+
     public function destroy(BarberShop $barbershop)
     {
         $this->authorizeShop($barbershop);
-
         $barbershop->delete();
-        return redirect()->route('barbershop.index')->with('success', 'Barbershop supprimé avec succès!');
+
+        return redirect()->route('barbershop.index')->with('success', 'Barbershop deleted successfully.');
     }
 
-    /**
-     * Authorize that the authenticated barbershop owns this shop.
-     */
+    private function shopRules(): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:255'],
+            'address' => ['required', 'string', 'max:255'],
+            'zip' => ['required', 'string', 'max:20'],
+            'latitude' => ['nullable', 'numeric', 'between:-90,90'],
+            'Longitude' => ['nullable', 'numeric', 'between:-180,180'],
+            'images' => ['nullable', 'array', 'max:8'],
+            'images.*' => ['image', 'mimes:jpeg,png,jpg,webp', 'max:4096'],
+        ];
+    }
+
+    private function storeImages(Request $request, BarberShop $barbershop): void
+    {
+        foreach ($request->file('images', []) as $image) {
+            $path = $image->store('barbershop_images', 'public');
+            $isPrimary = !$barbershop->barberShopImages()->where('is_primary', true)->exists();
+
+            $barbershop->barberShopImages()->create([
+                'path' => $path,
+                'is_primary' => $isPrimary,
+            ]);
+        }
+    }
+
     private function authorizeShop(BarberShop $barbershop): void
     {
         $user = Auth::user();
-        if ($user && $user->isBarberShop() && (int)$barbershop->user_id !== (int)$user->id) {
-            abort(403, 'Accès interdit. Ce salon ne vous appartient pas.');
+        $this->authorizeManagement();
+
+        if ($user && $user->isBarberShop() && (int) $barbershop->user_id !== (int) $user->id) {
+            abort(403, 'This barbershop does not belong to your account.');
+        }
+    }
+
+    private function authorizeManagement(): void
+    {
+        $user = Auth::user();
+
+        if (!$user || (!$user->isAdmin() && !$user->isBarberShop())) {
+            abort(403);
         }
     }
 }

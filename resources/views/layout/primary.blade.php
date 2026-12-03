@@ -20,7 +20,27 @@
     <!-- Layout styles -->
     <link rel="stylesheet" href="/assets/css/style.css">
     <!-- End layout styles -->
-    <link rel="shortcut icon" href="/assets/images/favicon.png" />
+    <link rel="icon" type="image/png" href="{{ asset('assets/images/logoC.png') }}">
+    <style>
+      :root { --barber-blue: #1769e0; --barber-blue-dark: #1454b8; }
+      .bg-gradient-primary, .bg-gradient-info, .btn-gradient-primary, .badge-gradient-primary, .page-title-icon.bg-gradient-primary { background: linear-gradient(120deg, #2b83f6, #1454b8) !important; border-color: var(--barber-blue) !important; }
+      .badge-gradient-info { background: #eaf2ff !important; color: #1454b8 !important; }
+      .btn-gradient-primary:hover { background: var(--barber-blue-dark) !important; }
+      .sidebar .nav .nav-item .nav-link.active, .sidebar .nav .nav-item:hover > .nav-link { background: #eaf2ff !important; color: var(--barber-blue) !important; }
+      .sidebar .nav .nav-item .nav-link.active .menu-title, .sidebar .nav .nav-item .nav-link.active .menu-icon { color: var(--barber-blue) !important; }
+      .navbar-brand-wrapper .brand-logo img { width: 130px; height: 62px; object-fit: contain; }
+      .navbar-brand-wrapper .brand-logo-mini img { width: 52px; height: 52px; object-fit: contain; }
+      .text-primary { color: var(--barber-blue) !important; }
+      a[style*="#9a55ff"] { color: var(--barber-blue) !important; }
+      @media (max-width: 767.98px) {
+        .content-wrapper { padding: 1rem !important; }
+        .page-header { margin-bottom: 1rem !important; }
+        .navbar-menu-wrapper { padding-inline: .5rem !important; }
+        .navbar-nav-right { gap: .2rem; }
+        .language-switcher button span { display: none; }
+      }
+    </style>
+      @include('partials.analytics')
   </head>
   <body>
     <div class="container-scroller">
@@ -28,8 +48,8 @@
       <!-- partial:partials/_navbar.html -->
       <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
         <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
-          <a class="navbar-brand brand-logo" href="index.html"><img src="/assets/images/logo.svg" alt="logo" /></a>
-          <a class="navbar-brand brand-logo-mini" href="index.html"><img src="/assets/images/logo-mini.svg" alt="logo" /></a>
+          <a class="navbar-brand brand-logo" href="{{ route('dashboard') }}"><img src="{{ asset('assets/images/logoC.png') }}" alt="7assen Barber Shop" /></a>
+          <a class="navbar-brand brand-logo-mini" href="{{ route('dashboard') }}"><img src="{{ asset('assets/images/logoC.png') }}" alt="7assen" /></a>
         </div>
         <div class="navbar-menu-wrapper d-flex align-items-stretch">
           <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
@@ -47,14 +67,7 @@
           </div>
           <ul class="navbar-nav navbar-nav-right">
             <li class="nav-item d-flex align-items-center px-2">
-              <form action="{{ route('language.switch') }}" method="post">
-                @csrf
-                <label class="visually-hidden" for="admin-language">{{ __('Language') }}</label>
-                <select id="admin-language" name="locale" onchange="this.form.submit()" class="form-select form-select-sm" aria-label="{{ __('Choose language') }}">
-                  <option value="fr" @selected(app()->getLocale() === 'fr')>{{ __('Français') }}</option>
-                  <option value="en" @selected(app()->getLocale() === 'en')>{{ __('English') }}</option>
-                </select>
-              </form>
+              @include('partials.language-switch')
             </li>
             <li class="nav-item nav-profile dropdown">
               <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">

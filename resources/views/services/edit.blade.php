@@ -58,7 +58,7 @@ Edit Service: {{ $service->name }} - BarberShop
                                 <option value="">-- Select Barber Shop --</option>
                                 @foreach($barbershops as $shop)
                                     <option value="{{ $shop->id }}" {{ old('barbershop_id', $service->barbershop_id) == $shop->id ? 'selected' : '' }}>
-                                        {{ $shop->name }} ({{ $shop->city ?? 'No city' }})
+                                        {{ $shop->name }} (Benguerir)
                                     </option>
                                 @endforeach
                             </select>
@@ -72,9 +72,9 @@ Edit Service: {{ $service->name }} - BarberShop
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group mb-3">
-                            <label for="price" class="fw-bold">Price ($) <span class="text-danger">*</span></label>
+                            <label for="price" class="fw-bold">Price (DH) <span class="text-danger">*</span></label>
                             <div class="input-group">
-                                <span class="input-group-text">$</span>
+                                <span class="input-group-text">DH</span>
                                 <input type="number" step="0.01" min="0" name="price" id="price" class="form-control @error('price') is-invalid @enderror" value="{{ old('price', $service->price) }}" required>
                             </div>
                             @error('price')

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <link rel="icon" type="image/png" href="{{ asset('assets/images/logoC.png') }}">
     <title>CHAIR — {{ __('Find the best barber near you.') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -771,7 +772,8 @@
             }
         }
     </style>
-</head>
+    @include('partials.analytics')
+  </head>
 <body>
 
     @php
@@ -796,8 +798,8 @@
                 
                 <!-- Left Column: Location & Welcome Heading -->
                 <div class="hero-info">
-                    <a href="#recommended" class="location-tag" aria-label="Current location: SOHO, NEW YORK">
-                        <span>{{ __('SOHO, NEW YORK') }}</span>
+                    <a href="#recommended" class="location-tag" aria-label="Current location: Benguerir">
+                        <span>{{ __('Benguerir') }}</span>
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <line x1="7" y1="17" x2="17" y2="7"></line>
                             <polyline points="7 7 17 7 17 17"></polyline>
