@@ -46,8 +46,8 @@
 
             <a href="{{ route('reservation.services', ['shop_id' => $shop['id']]) }}" 
                class="btn-book-secondary" 
-               aria-label="Book now at {{ $shop['name'] }}">
-                Book now
+               aria-label="{{ __('Book now at :shop', ['shop' => $shop['name']]) }}">
+                {{ __('Book now') }}
             </a>
         </div>
     </div>
