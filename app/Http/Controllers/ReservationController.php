@@ -64,7 +64,7 @@ class ReservationController extends Controller
                 'services.primaryImage',
                 'barberMen',
                 'barberShopImages',
-            ])->where('is_active', true)->oldest()->get();
+            ])->orderByDesc('is_active')->oldest()->get();
         } catch (\Throwable $e) {
             $shops = collect();
         }
@@ -103,6 +103,7 @@ class ReservationController extends Controller
                 'barbers_cnt' => $shop->barberMen->count(),
                 'categories'  => array_values(array_unique($serviceCategories)),
                 'is_featured' => $index === 0,
+                'is_active'   => $shop->is_active,
             ];
         });
 

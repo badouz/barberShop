@@ -345,6 +345,29 @@
             transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
+        .shop-item.is-disabled {
+            filter: grayscale(1);
+            opacity: .58;
+        }
+
+        .shop-item.is-disabled a {
+            pointer-events: none;
+            cursor: default;
+        }
+
+        .disabled-shop-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 26px;
+            border-radius: var(--radius-sm);
+            background: #e2e8f0;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: not-allowed;
+        }
+
         .featured-card:hover {
             transform: translateY(-3px);
             box-shadow: var(--shadow-hover);

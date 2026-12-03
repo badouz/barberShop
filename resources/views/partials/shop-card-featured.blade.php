@@ -1,11 +1,13 @@
 @props(['shop'])
 
-<article class="featured-card shop-item" 
+<article @class(['featured-card shop-item', 'is-disabled' => !($shop['is_active'] ?? true)])
          data-shop-id="{{ $shop['id'] }}" 
          data-name="{{ strtolower($shop['name']) }}" 
          data-location="{{ strtolower($shop['location']) }}" 
          data-category="{{ implode(' ', $shop['categories']) }}"
-         aria-labelledby="shop-title-{{ $shop['id'] }}">
+         aria-labelledby="shop-title-{{ $shop['id'] }}"
+         aria-disabled="{{ ($shop['is_active'] ?? true) ? 'false' : 'true' }}">
+    @if($shop['is_active'] ?? true)
     <a href="{{ route('reservation.services', ['shop_id' => $shop['id']]) }}" class="featured-image-wrapper" style="display:block;">
         <img src="{{ $shop['image'] }}" 
              alt="{{ $shop['name'] }} interior" 
@@ -13,11 +15,21 @@
              loading="eager" />
         <span class="featured-badge" aria-label="{{ __('Featured shop') }}">{{ __('Featured') }}</span>
     </a>
+    @else
+    <div class="featured-image-wrapper">
+        <img src="{{ $shop['image'] }}" alt="{{ $shop['name'] }} interior" class="featured-image" loading="eager" />
+        <span class="featured-badge" aria-label="{{ __('Disabled') }}">{{ __('Disabled') }}</span>
+    </div>
+    @endif
 
     <div class="featured-content">
         <div class="featured-header">
             <h3 id="shop-title-{{ $shop['id'] }}" class="featured-title">
-                <a href="{{ route('reservation.services', ['shop_id' => $shop['id']]) }}" style="color:inherit; text-decoration:none;">{{ $shop['name'] }}</a>
+                @if($shop['is_active'] ?? true)
+                    <a href="{{ route('reservation.services', ['shop_id' => $shop['id']]) }}" style="color:inherit; text-decoration:none;">{{ $shop['name'] }}</a>
+                @else
+                    {{ $shop['name'] }}
+                @endif
             </h3>
             <div class="shop-rating" aria-label="Rating: {{ $shop['rating'] }} out of 5 stars">
                 <span class="star-icon" aria-hidden="true" style="color:#f59e0b;">★</span>
@@ -50,11 +62,15 @@
                 @endif
             </div>
 
+            @if($shop['is_active'] ?? true)
             <a href="{{ route('reservation.services', ['shop_id' => $shop['id']]) }}" 
                class="btn-book-primary" 
                aria-label="{{ __('Book now at :shop', ['shop' => $shop['name']]) }}">
                 {{ __('Book now') }}
             </a>
+            @else
+            <span class="disabled-shop-action" aria-disabled="true">{{ __('Unavailable') }}</span>
+            @endif
         </div>
     </div>
 </article>
