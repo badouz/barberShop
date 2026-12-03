@@ -33,7 +33,7 @@
             </thead>
             <tbody>
                 @foreach($barbershops as $barbershop)
-                <tr>
+                <tr @class(['table-secondary text-muted' => !$barbershop->is_active])>
                     <td>{{ $barbershop->name }}</td>
                     <td>Benguerir</td>
                     <td>{{ $barbershop->address }}</td>

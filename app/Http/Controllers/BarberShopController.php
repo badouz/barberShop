@@ -14,7 +14,9 @@ class BarberShopController extends Controller
     {
         $user = Auth::user();
         $this->authorizeManagement();
-        $query = BarberShop::withCount(['barberMen', 'barberShopImages'])->latest();
+        $query = BarberShop::withCount(['barberMen', 'barberShopImages'])
+            ->orderByDesc('is_active')
+            ->latest();
 
         if ($user && $user->isAdmin()) {
             // Administrators can manage every shop.
