@@ -217,7 +217,7 @@ Dashboard Réservations - {{ auth()->user()->isBarberShop() ? (auth()->user()->b
                                                 </button>
                                                 <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="statusDropdown{{ $res->id }}">
                                                     <li>
-                                                        <form action="{{ route('admin.reservations.status', $res->id) }}" method="POST">
+                                                        <form action="{{ route('admin.reservations.status', $res) }}" method="POST">
                                                             @csrf
                                                             @method('PATCH')
                                                             <input type="hidden" name="status" value="confirmed">
@@ -227,7 +227,7 @@ Dashboard Réservations - {{ auth()->user()->isBarberShop() ? (auth()->user()->b
                                                         </form>
                                                     </li>
                                                     <li>
-                                                        <form action="{{ route('admin.reservations.status', $res->id) }}" method="POST">
+                                                        <form action="{{ route('admin.reservations.status', $res) }}" method="POST">
                                                             @csrf
                                                             @method('PATCH')
                                                             <input type="hidden" name="status" value="completed">
@@ -238,7 +238,7 @@ Dashboard Réservations - {{ auth()->user()->isBarberShop() ? (auth()->user()->b
                                                     </li>
                                                     <li><hr class="dropdown-divider my-1"></li>
                                                     <li>
-                                                        <form action="{{ route('admin.reservations.status', $res->id) }}" method="POST">
+                                                        <form action="{{ route('admin.reservations.status', $res) }}" method="POST">
                                                             @csrf
                                                             @method('PATCH')
                                                             <input type="hidden" name="status" value="cancelled">
@@ -251,7 +251,7 @@ Dashboard Réservations - {{ auth()->user()->isBarberShop() ? (auth()->user()->b
                                             </div>
 
                                             <!-- Bouton Supprimer -->
-                                            <form action="{{ route('admin.reservations.destroy', $res->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette réservation ?');">
+                                            <form action="{{ route('admin.reservations.destroy', $res) }}" method="POST" class="d-inline" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette réservation ?');">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-sm btn-outline-danger p-2" title="Supprimer la réservation">

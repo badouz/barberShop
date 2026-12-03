@@ -5,12 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Str;
 
 class Reservation extends Model
 {
     protected $table = 'reservations';
 
     protected $fillable = [
+        'uuid',
         'user_id',
         'dateReservation',
         'time',
@@ -21,6 +23,20 @@ class Reservation extends Model
         'whatsapp',
         'status',
     ];
+
+    protected static function booted(): void
+    {
+        static::creating(function (Reservation $reservation) {
+            if (empty($reservation->uuid)) {
+                $reservation->uuid = (string) Str::uuid();
+            }
+        });
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'uuid';
+    }
 
     public function user(): BelongsTo
     {

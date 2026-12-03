@@ -331,7 +331,7 @@ class ReservationController extends Controller
 
         $request->session()->forget(['reservation_service_ids', 'reservation_shop_id']);
 
-        return redirect()->route('reservation.confirmation', $reservation->id);
+        return redirect()->route('reservation.confirmation', $reservation);
     }
 
     /**

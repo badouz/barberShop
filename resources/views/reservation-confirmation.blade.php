@@ -224,7 +224,7 @@
 
                 <div class="detail-row">
                     <span class="detail-label">{{ __('Numéro de réservation') }}</span>
-                    <span class="detail-val" style="font-family:monospace; color:var(--primary-blue);">#CH-{{ str_pad($reservation->id, 5, '0', STR_PAD_LEFT) }}</span>
+                    <span class="detail-val" style="font-family:monospace; color:var(--primary-blue);">#CH-{{ strtoupper(substr($reservation->uuid, 0, 8)) }}</span>
                 </div>
 
                 <div class="detail-row">
