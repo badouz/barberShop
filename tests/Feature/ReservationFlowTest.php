@@ -99,7 +99,7 @@ class ReservationFlowTest extends TestCase
             'reservation_id' => $reservation->id,
             'service_id' => $extraService->id,
         ]);
-        $this->get(route('reservation.confirmation', $reservation->id))
+        $this->withSession(['locale' => 'fr'])->get(route('reservation.confirmation', $reservation->id))
             ->assertOk()
             ->assertSee('Votre réservation est confirmée !');
     }

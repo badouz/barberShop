@@ -105,7 +105,7 @@ class UnifiedReservationFlowTest extends TestCase
         $storeResponse->assertRedirect(route('reservation.confirmation', $reservation->id));
 
         // 8. Test Confirmation Page GET /reservation/confirmation/{id}
-        $confirmResponse = $this->get(route('reservation.confirmation', $reservation->id));
+        $confirmResponse = $this->withSession(['locale' => 'fr'])->get(route('reservation.confirmation', $reservation->id));
         $confirmResponse->assertStatus(200);
         $confirmResponse->assertSee('Votre réservation est confirmée !');
         $confirmResponse->assertSee('BarberChop Centre');

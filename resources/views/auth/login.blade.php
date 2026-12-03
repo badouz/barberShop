@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
   <head>
     <!-- Required meta tags -->
     <meta charset="utf-8">
@@ -69,17 +69,6 @@
                   </div>
                 </form>
 
-                <div class="mt-4 p-3 bg-light rounded text-start border small">
-                  <div class="fw-bold text-dark mb-1"><i class="mdi mdi-key-outline text-primary me-1"></i> Comptes de test (MDP: <code>12345678</code>) :</div>
-                  <ul class="mb-2 ps-3 text-muted">
-                    <li><strong>Shop Y :</strong> <code>ahmed@gmail.com</code></li>
-                    <li><strong>Shop X :</strong> <code>demo@barberchop.test</code></li>
-                    <li><strong>Admin :</strong> <code>moustacharahmad@gmail.com</code></li>
-                  </ul>
-                  <a href="{{ route('setup.test.accounts') }}" class="btn btn-sm btn-outline-primary w-100 py-1">
-                    <i class="mdi mdi-refresh me-1"></i> Réinitialiser les mots de passe (1-Click)
-                  </a>
-                </div>
               </div>
             </div>
           </div>

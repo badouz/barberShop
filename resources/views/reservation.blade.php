@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Finaliser votre réservation — CHAIR</title>
+    <title>{{ __('Finaliser votre réservation — CHAIR') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -425,9 +425,9 @@
         <div class="page-intro">
             <a href="{{ route('reservation.services', ['shop_id' => $shop->id]) }}" class="back-link">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                <span>Modifier les prestations</span>
+                <span>{{ __('Modifier les prestations') }}</span>
             </a>
-            <h1 class="page-title">Finaliser votre rendez-vous</h1>
+            <h1 class="page-title">{{ __('Finaliser votre rendez-vous') }}</h1>
         </div>
 
         @if($errors->any())
@@ -461,7 +461,7 @@
                     <section class="step-card">
                         <div class="step-header">
                             <span class="step-num">01 /</span>
-                            <h2 class="step-title">Prestations sélectionnées</h2>
+                            <h2 class="step-title">{{ __('Prestations sélectionnées') }}</h2>
                         </div>
                         <div class="chosen-services-list">
                             @foreach($selectedServices as $svc)
@@ -480,10 +480,10 @@
                     <section class="step-card">
                         <div class="step-header">
                             <span class="step-num">02 /</span>
-                            <h2 class="step-title">Choisissez votre barbier</h2>
+                            <h2 class="step-title">{{ __('Choisissez votre barbier') }}</h2>
                         </div>
                         @if($barbers->isEmpty())
-                            <p style="color:var(--text-slate); font-size:0.92rem;">Aucun barbier assigné à ce salon.</p>
+                            <p style="color:var(--text-slate); font-size:0.92rem;">{{ __('Aucun barbier assigné à ce salon.') }}</p>
                         @else
                             <div class="barbers-grid">
                                 @foreach($barbers as $b)
@@ -495,7 +495,7 @@
                                             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                                         </div>
                                         <div class="barber-name">{{ $b->name }}</div>
-                                        <div class="barber-role">Barbier</div>
+                                        <div class="barber-role">{{ __('Barbier') }}</div>
                                     </div>
                                 @endforeach
                             </div>
@@ -506,7 +506,7 @@
                     <section class="step-card">
                         <div class="step-header">
                             <span class="step-num">03 /</span>
-                            <h2 class="step-title">Choisissez la date</h2>
+                            <h2 class="step-title">{{ __('Choisissez la date') }}</h2>
                         </div>
                         <input type="date" 
                                name="date" 
@@ -522,7 +522,7 @@
                     <section class="step-card">
                         <div class="step-header">
                             <span class="step-num">04 /</span>
-                            <h2 class="step-title">Choisissez le créneau horaire</h2>
+                            <h2 class="step-title">{{ __('Choisissez le créneau horaire') }}</h2>
                         </div>
                         <div class="slots-grid">
                             @foreach($appointmentTimes as $t)
@@ -540,10 +540,10 @@
                     <section class="step-card">
                         <div class="step-header">
                             <span class="step-num">05 /</span>
-                            <h2 class="step-title">Vos coordonnées (Invité)</h2>
+                            <h2 class="step-title">{{ __('Vos coordonnées (Invité)') }}</h2>
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="client_name">Nom et prénom *</label>
+                            <label class="form-label" for="client_name">{{ __('Nom et prénom') }} *</label>
                             <input type="text" 
                                    name="name" 
                                    id="client_name" 
@@ -553,7 +553,7 @@
                                    required>
                         </div>
                         <div class="form-group" style="margin-bottom:0;">
-                            <label class="form-label" for="client_phone">Numéro de téléphone *</label>
+                            <label class="form-label" for="client_phone">{{ __('Numéro de téléphone') }} *</label>
                             <input type="tel" 
                                    name="phone" 
                                    id="client_phone" 
@@ -568,37 +568,37 @@
                 <!-- Right Column: Live Summary Card -->
                 <div>
                     <div class="summary-card">
-                        <h3 class="summary-title">Récapitulatif</h3>
+                        <h3 class="summary-title">{{ __('Récapitulatif') }}</h3>
 
                         <div class="summary-row">
-                            <span class="summary-label">Salon</span>
+                            <span class="summary-label">{{ __('Salon') }}</span>
                             <span class="summary-val">{{ $shop->name }}</span>
                         </div>
 
                         <div class="summary-row">
-                            <span class="summary-label">Barbier</span>
+                            <span class="summary-label">{{ __('Barbier') }}</span>
                             <span class="summary-val" id="disp_barber">{{ $barbers->first()->name ?? '—' }}</span>
                         </div>
 
                         <div class="summary-row">
-                            <span class="summary-label">Prestations</span>
+                            <span class="summary-label">{{ __('Prestations') }}</span>
                             <span class="summary-val">{{ $selectedServices->count() }} ({{ $totalDuration }} min)</span>
                         </div>
 
                         <div class="summary-row">
-                            <span class="summary-label">Date</span>
+                            <span class="summary-label">{{ __('Date') }}</span>
                             <span class="summary-val" id="disp_date">{{ now()->format('d/m/Y') }}</span>
                         </div>
 
                         <div class="summary-row">
-                            <span class="summary-label">Heure</span>
+                            <span class="summary-label">{{ __('Heure') }}</span>
                             <span class="summary-val" id="disp_time">10:00</span>
                         </div>
 
                         <div class="summary-divider"></div>
 
                         <div class="summary-total-row">
-                            <span class="total-label">Total à payer</span>
+                            <span class="total-label">{{ __('Total à payer') }}</span>
                             <span class="total-price">{{ number_format($totalPrice, 2) }} DH</span>
                         </div>
 
@@ -615,7 +615,7 @@
             <!-- Mobile Sticky Bottom Confirm Bar -->
             <div class="mobile-confirm-bar">
                 <div>
-                    <div style="font-size:0.75rem; color:var(--text-slate); font-weight:700;">TOTAL ESTIMÉ</div>
+                    <div style="font-size:0.75rem; color:var(--text-slate); font-weight:700;">{{ __('TOTAL ESTIMÉ') }}</div>
                     <div style="font-size:1.35rem; font-weight:800; color:var(--primary-blue);">{{ $totalPrice }} DH</div>
                 </div>
                 <button type="submit" class="btn-confirm" style="width:auto; padding:12px 24px;">

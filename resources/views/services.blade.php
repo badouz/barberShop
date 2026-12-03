@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Choisir vos prestations — CHAIR</title>
+    <title>{{ __('Choisir vos prestations — CHAIR') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -359,10 +359,10 @@
         <div class="page-intro">
             <a href="{{ route('index') }}" class="back-link">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                <span>Retour à l'accueil</span>
+                <span>{{ __('Retour à l\'accueil') }}</span>
             </a>
-            <h1 class="page-title">Choisissez vos prestations</h1>
-            <p class="page-subtitle">Sélectionnez une ou plusieurs prestations dans le salon de votre choix.</p>
+            <h1 class="page-title">{{ __('Choisissez vos prestations') }}</h1>
+            <p class="page-subtitle">{{ __('Sélectionnez une ou plusieurs prestations dans le salon de votre choix.') }}</p>
         </div>
 
         @if(session('warning'))
@@ -380,7 +380,7 @@
         <!-- Shop Switcher Pills (If multiple shops available) -->
         @if($allShops->count() > 1)
             <div class="shop-selector-row">
-                <div class="shop-selector-label">Changer de salon :</div>
+                <div class="shop-selector-label">{{ __('Changer de salon :') }}</div>
                 <div class="shop-pills-list">
                     @foreach($allShops as $s)
                         <a href="{{ route('reservation.services', ['shop_id' => $s->id]) }}" 
@@ -414,10 +414,10 @@
                     <!-- Empty State for shop without services -->
                     <div class="empty-services-box">
                         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.8" style="margin: 0 auto 12px;"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg>
-                        <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:6px;">Aucune prestation disponible</h3>
-                        <p style="color:var(--text-slate); font-size:0.92rem; margin-bottom:16px;">Ce salon n'a pas encore de services configurés dans l'administration.</p>
+                        <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:6px;">{{ __('Aucune prestation disponible') }}</h3>
+                        <p style="color:var(--text-slate); font-size:0.92rem; margin-bottom:16px;">{{ __('Ce salon n\'a pas encore de services configurés dans l\'administration.') }}</p>
                         @if($allShops->count() > 1)
-                            <a href="{{ route('reservation.services') }}" class="btn-continue" style="display:inline-flex;">Choisir un autre salon</a>
+                            <a href="{{ route('reservation.services') }}" class="btn-continue" style="display:inline-flex;">{{ __('Choisir un autre salon') }}</a>
                         @endif
                     </div>
                 @else
@@ -442,7 +442,7 @@
                                 <div class="service-body">
                                     <div>
                                         <h3 class="service-name">{{ $service->name }}</h3>
-                                        <p class="service-desc">{{ $service->description ?: 'Prestation professionnelle réalisée par nos barbiers experts.' }}</p>
+                                        <p class="service-desc">{{ $service->description ?: __('Prestation professionnelle réalisée par nos barbiers experts.') }}</p>
                                     </div>
                                     <div class="service-footer">
                                         <div class="service-price">{{ number_format($service->price, 2) }} DH</div>
@@ -465,11 +465,11 @@
                     <div class="sticky-action-bar">
                         <div class="bar-inner">
                             <div class="bar-summary-text">
-                                <span class="bar-count-label" id="selectedCountText">0 prestation sélectionnée</span>
+                                <span class="bar-count-label" id="selectedCountText">0 {{ __('prestation sélectionnée') }}</span>
                                 <span class="bar-total-price" id="selectedTotalText">0 DH</span>
                             </div>
                             <button type="submit" class="btn-continue" id="btnSubmit" disabled>
-                                <span>Continuer vers la réservation</span>
+                                <span>{{ __('Continuer vers la réservation') }}</span>
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                             </button>
                         </div>
@@ -479,8 +479,8 @@
         @else
             <!-- No shops at all in database -->
             <div class="empty-services-box">
-                <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:6px;">Aucun salon enregistré</h3>
-                <p style="color:var(--text-slate); font-size:0.95rem;">Veuillez d'abord créer un salon depuis le tableau de bord d'administration Purple.</p>
+                <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:6px;">{{ __('Aucun salon enregistré') }}</h3>
+                <p style="color:var(--text-slate); font-size:0.95rem;">{{ __('Veuillez d\'abord créer un salon depuis le tableau de bord d\'administration Purple.') }}</p>
             </div>
         @endif
     </main>
@@ -509,7 +509,9 @@
             const btn = document.getElementById('btnSubmit');
 
             if (countText) {
-                countText.textContent = count + (count > 1 ? ' prestations sélectionnées' : ' prestation sélectionnée');
+                const singular = @json(__('prestation sélectionnée'));
+                const plural = @json(__('prestations sélectionnées'));
+                countText.textContent = count + ' ' + (count > 1 ? plural : singular);
             }
             if (totalText) {
                 totalText.textContent = total + ' DH';

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
   <head>
     <!-- Required meta tags -->
     <meta charset="utf-8">
@@ -46,6 +46,16 @@
             </form>
           </div>
           <ul class="navbar-nav navbar-nav-right">
+            <li class="nav-item d-flex align-items-center px-2">
+              <form action="{{ route('language.switch') }}" method="post">
+                @csrf
+                <label class="visually-hidden" for="admin-language">{{ __('Language') }}</label>
+                <select id="admin-language" name="locale" onchange="this.form.submit()" class="form-select form-select-sm" aria-label="{{ __('Choose language') }}">
+                  <option value="fr" @selected(app()->getLocale() === 'fr')>{{ __('Français') }}</option>
+                  <option value="en" @selected(app()->getLocale() === 'en')>{{ __('English') }}</option>
+                </select>
+              </form>
+            </li>
             <li class="nav-item nav-profile dropdown">
               <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
                 <div class="nav-profile-img">

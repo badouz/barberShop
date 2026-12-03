@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Réservation confirmée — CHAIR</title>
+    <title>{{ __('Réservation confirmée — CHAIR') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -205,8 +205,8 @@
                 </svg>
             </div>
 
-            <h1 class="page-title">Votre réservation est confirmée !</h1>
-            <p class="page-subtitle">Nous avons bien enregistré votre rendez-vous chez {{ $shop->name ?? 'notre salon' }}.</p>
+            <h1 class="page-title">{{ __('Votre réservation est confirmée !') }}</h1>
+            <p class="page-subtitle">{{ __('Nous avons bien enregistré votre rendez-vous chez') }} {{ $shop->name ?? __('notre salon') }}.</p>
 
             <div class="receipt-card">
                 <div class="shop-row">
@@ -217,49 +217,49 @@
                         <h2>{{ $shop->name ?? 'Salon' }}</h2>
                         <p>{{ $shop->address ?? '' }}, {{ $shop->city ?? '' }}</p>
                     </div>
-                    <span class="badge-status">Confirmée</span>
+                    <span class="badge-status">{{ __('Confirmée') }}</span>
                 </div>
 
                 <div class="detail-row">
-                    <span class="detail-label">Numéro de réservation</span>
+                    <span class="detail-label">{{ __('Numéro de réservation') }}</span>
                     <span class="detail-val" style="font-family:monospace; color:var(--primary-blue);">#CH-{{ str_pad($reservation->id, 5, '0', STR_PAD_LEFT) }}</span>
                 </div>
 
                 <div class="detail-row">
-                    <span class="detail-label">Client</span>
+                    <span class="detail-label">{{ __('Client') }}</span>
                     <span class="detail-val">{{ $reservation->name }} ({{ $reservation->phone }})</span>
                 </div>
 
                 <div class="detail-row">
-                    <span class="detail-label">Barbier</span>
-                    <span class="detail-val">{{ $reservation->barberMan->name ?? 'Non assigné' }}</span>
+                    <span class="detail-label">{{ __('Barbier') }}</span>
+                    <span class="detail-val">{{ $reservation->barberMan->name ?? __('Non assigné') }}</span>
                 </div>
 
                 <div class="detail-row">
-                    <span class="detail-label">Prestations</span>
+                    <span class="detail-label">{{ __('Prestations') }}</span>
                     <span class="detail-val">{{ $reservation->services->pluck('name')->join(', ') }}</span>
                 </div>
 
                 <div class="detail-row">
-                    <span class="detail-label">Date & Heure</span>
-                    <span class="detail-val">{{ \Carbon\Carbon::parse($reservation->dateReservation)->format('d/m/Y') }} à {{ $reservation->time }}</span>
+                    <span class="detail-label">{{ __('Date & Heure') }}</span>
+                    <span class="detail-val">{{ \Carbon\Carbon::parse($reservation->dateReservation)->format('d/m/Y') }} {{ __('à') }} {{ $reservation->time }}</span>
                 </div>
 
                 <div class="detail-row">
-                    <span class="detail-label">Paiement</span>
-                    <span class="detail-val">Sur place au salon</span>
+                    <span class="detail-label">{{ __('Paiement') }}</span>
+                    <span class="detail-val">{{ __('Sur place au salon') }}</span>
                 </div>
 
                 <div class="total-divider"></div>
 
                 <div class="total-row">
-                    <span class="total-label">Total</span>
+                    <span class="total-label">{{ __('Total') }}</span>
                     <span class="total-val">{{ $reservation->price }} DH</span>
                 </div>
             </div>
 
             <a href="{{ route('index') }}" class="btn-home">
-                Retour à l'accueil
+                {{ __('Retour à l\'accueil') }}
             </a>
         </div>
     </main>

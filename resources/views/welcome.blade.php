@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>CHAIR — Find the best barber near you</title>
+    <title>CHAIR — {{ __('Find the best barber near you.') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -797,14 +797,14 @@
                 <!-- Left Column: Location & Welcome Heading -->
                 <div class="hero-info">
                     <a href="#recommended" class="location-tag" aria-label="Current location: SOHO, NEW YORK">
-                        <span>SOHO, NEW YORK</span>
+                        <span>{{ __('SOHO, NEW YORK') }}</span>
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <line x1="7" y1="17" x2="17" y2="7"></line>
                             <polyline points="7 7 17 7 17 17"></polyline>
                         </svg>
                     </a>
-                    <h1 id="page-title" class="hero-title">Hello, Welcome Back!</h1>
-                    <p class="hero-subtitle">Find the best barber near you.</p>
+                    <h1 id="page-title" class="hero-title">{{ __('Hello, Welcome Back!') }}</h1>
+                    <p class="hero-subtitle">{{ __('Find the best barber near you.') }}</p>
                 </div>
 
                 <!-- Right Column: Search bar & Category filters -->
@@ -820,8 +820,8 @@
                         <input type="search" 
                                id="search-input"
                                class="search-input" 
-                               placeholder="Search shops, barbers, services" 
-                               aria-label="Search shops, barbers, services" 
+                               placeholder="{{ __('Search shops, barbers, services') }}"
+                               aria-label="{{ __('Search shops, barbers, services') }}"
                                autocomplete="off" />
                         <button class="filter-btn" type="button" aria-label="Open filter options" id="filter-btn">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -850,7 +850,7 @@
                                     <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
                                     <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
                                 </svg>
-                                <span>Haircut</span>
+                                <span>{{ __('Haircut') }}</span>
                             </button>
 
                             <!-- Beard -->
@@ -864,7 +864,7 @@
                                     <path d="M4 8c1 3 3 7 8 7s7-4 8-7"></path>
                                     <path d="M7 13c1 4 3 7 5 7s4-3 5-7"></path>
                                 </svg>
-                                <span>Beard</span>
+                                <span>{{ __('Beard') }}</span>
                             </button>
 
                             <!-- Styling -->
@@ -880,7 +880,7 @@
                                     <line x1="10" y1="3" x2="8" y2="21"></line>
                                     <line x1="16" y1="3" x2="14" y2="21"></line>
                                 </svg>
-                                <span>Styling</span>
+                                <span>{{ __('Styling') }}</span>
                             </button>
                         </div>
 
@@ -896,8 +896,8 @@
             <!-- Recommended Shops Section -->
             <section id="recommended" aria-labelledby="recommended-title">
                 <div class="section-header">
-                    <h2 id="recommended-title" class="section-title">Recommended shops</h2>
-                    <a href="{{ route('reservation.services') }}" class="section-link">See all</a>
+                    <h2 id="recommended-title" class="section-title">{{ __('Recommended shops') }}</h2>
+                    <a href="{{ route('reservation.services') }}" class="section-link">{{ __('See all') }}</a>
                 </div>
 
                 <!-- Empty state when no shops match -->
@@ -907,9 +907,9 @@
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         <line x1="8" y1="11" x2="14" y2="11"></line>
                     </svg>
-                    <h3 class="empty-title">No barbershops found</h3>
-                    <p class="empty-text">We couldn't find any salon matching your search criteria. Try a different keyword or category.</p>
-                    <button type="button" class="btn-reset-filter" id="btn-reset">Reset filters</button>
+                    <h3 class="empty-title">{{ __('No barbershops found') }}</h3>
+                    <p class="empty-text">{{ __('We couldn\'t find any salon matching your search criteria. Try a different keyword or category.') }}</p>
+                    <button type="button" class="btn-reset-filter" id="btn-reset">{{ __('Reset filters') }}</button>
                 </div>
 
                 <!-- Responsive Grid: 1 col on mobile, 60%/40% on laptop -->
@@ -920,8 +920,8 @@
                         @include('partials.shop-card-featured', ['shop' => $featuredShop])
                     @elseif($shopsList->isEmpty())
                         <div style="background:#fff; border-radius:18px; padding:48px 24px; text-align:center; border:1px solid var(--border-light); grid-column: 1 / -1; width:100%;">
-                            <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:6px;">Aucun salon disponible</h3>
-                            <p style="color:var(--text-slate); font-size:0.92rem;">Aucun salon n'est encore enregistré dans l'administration.</p>
+                            <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:6px;">{{ __('Aucun salon disponible') }}</h3>
+                            <p style="color:var(--text-slate); font-size:0.92rem;">{{ __('Aucun salon n\'est encore enregistré dans l\'administration.') }}</p>
                         </div>
                     @endif
 

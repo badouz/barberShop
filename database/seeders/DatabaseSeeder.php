@@ -17,13 +17,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
 
+        $this->call([
+            BarBerShopSeeder::class,
+        ]);
+
+
+
+        // User::factory(10)->create();
+/*
         User::firstOrCreate(
             ['email' => 'test@example.com'],
             ['name' => 'Test User', 'password' => Hash::make(Str::random(40))]
         );
-
-        $this->call(BarberShopServicesSeeder::class);
+*/
+       // $this->call(BarberShopServicesSeeder::class);
     }
 }

@@ -86,7 +86,9 @@
 
     /* Invisible spacer balancing the logo on laptop to keep nav centered */
     .header-balance {
-        display: none;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
         min-width: 120px;
     }
 
@@ -103,7 +105,7 @@
         }
 
         .header-balance {
-            display: block;
+            display: flex;
         }
     }
 
@@ -179,12 +181,21 @@
 
             <!-- Centered Desktop Navigation (laptop only >= 1024px) -->
             <nav class="desktop-nav" aria-label="Main navigation">
-                <a href="{{ route('index') }}" class="desktop-nav-link {{ $isHome ? 'active' : '' }}">Home</a>
-                <a href="{{ route('reservation.services') }}" class="desktop-nav-link {{ $isReserve ? 'active' : '' }}">Reserve</a>
+                <a href="{{ route('index') }}" class="desktop-nav-link {{ $isHome ? 'active' : '' }}">{{ __('Home') }}</a>
+                <a href="{{ route('reservation.services') }}" class="desktop-nav-link {{ $isReserve ? 'active' : '' }}">{{ __('Reserve') }}</a>
             </nav>
 
             <!-- Spacer balancing the logo so navigation remains centered -->
-            <div class="header-balance" aria-hidden="true"></div>
+            <div class="header-balance">
+                <form action="{{ route('language.switch') }}" method="post" aria-label="{{ __('Choose language') }}">
+                    @csrf
+                    <label class="visually-hidden" for="site-language">{{ __('Language') }}</label>
+                    <select id="site-language" name="locale" onchange="this.form.submit()" class="form-select form-select-sm" style="width:auto">
+                        <option value="fr" @selected(app()->getLocale() === 'fr')>{{ __('Français') }}</option>
+                        <option value="en" @selected(app()->getLocale() === 'en')>{{ __('English') }}</option>
+                    </select>
+                </form>
+            </div>
         </div>
     </div>
 </header>
@@ -199,7 +210,7 @@
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
             <polyline points="9 22 9 12 15 12 15 22"></polyline>
         </svg>
-        <span>Home</span>
+        <span>{{ __('Home') }}</span>
     </a>
 
     <!-- Reserve -->
@@ -210,6 +221,6 @@
             <line x1="8" y1="2" x2="8" y2="6"></line>
             <line x1="3" y1="10" x2="21" y2="10"></line>
         </svg>
-        <span>Reserve</span>
+        <span>{{ __('Reserve') }}</span>
     </a>
 </nav>

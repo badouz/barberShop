@@ -111,15 +111,9 @@ class MultiTenantRoleReservationTest extends TestCase
         $adminUsers->assertStatus(200);
     }
 
-    public function test_setup_test_accounts_route_works(): void
+    public function test_test_account_setup_endpoint_is_not_public(): void
     {
-        $response = $this->get(route('setup.test.accounts'));
-        $response->assertRedirect(route('login'));
-        $response->assertSessionHas('success');
-
-        $this->assertDatabaseHas('users', ['email' => 'ahmed@gmail.com', 'role' => User::BARBER_SHOP]);
-        $this->assertDatabaseHas('users', ['email' => 'demo@barberchop.test', 'role' => User::BARBER_SHOP]);
-        $this->assertDatabaseHas('users', ['email' => 'moustacharahmad@gmail.com', 'role' => User::ADMIN]);
+        $this->get('/setup-test-accounts')->assertNotFound();
     }
 
     public function test_dashboard_renders_with_tenant_stats(): void
